@@ -1,0 +1,6834 @@
+local function v1(p1, p2, p3)
+	if p3 < p2 then
+		return
+	end
+	return p1[p2], v1(p1, p2 + 1, p3)
+end
+local function u2(p4)
+	return v1(p4[1], 1, p4[2])
+end
+local function u3(...)
+	return {
+		[1] = { ... },
+		[2] = select("#", ...)
+	}
+end
+local function u4(p5, p6, p7)
+	if type(p5) ~= "function" then
+		local mt = getmetatable(p5)
+		if mt ~= nil and mt.__iter ~= nil then
+			return mt.__iter(p5)
+		end
+		if (mt and mt.__call) == nil and type(p5) == "table" then
+			return pairs(p5)
+		end
+	end
+	return p5, p6, p7
+end
+local function u5(p8, p9, ...)
+	for i = 1, select("#", ...) do
+		p8[p9 + i - 1] = ({ ... })[i]
+	end
+end
+return (function(...)
+	local n5 = nil
+	local v18 = nil
+	local Players = game:GetService("Players")
+	local RunService = game:GetService("RunService")
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local UserInputService = game:GetService("UserInputService")
+	local TweenService = game:GetService("TweenService")
+	local Debris = game:GetService("Debris")
+	local ContextActionService = game:GetService("ContextActionService")
+	local Workspace = game:GetService("Workspace")
+	local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+	local Util = require(ReplicatedStorage.Modules.Core.Util)
+	local BuyPromptUI = require(ReplicatedStorage.Modules.Game.UI.BuyPromptUI)
+	local EmotesUI = require(ReplicatedStorage.Modules.Game.Emotes.EmotesUI)
+	local EmotesList = require(ReplicatedStorage.Modules.Game.Emotes.EmotesList)
+	local UI = require(ReplicatedStorage.Modules.Core.UI)
+	local Char = require(ReplicatedStorage.Modules.Core.Char)
+	local Items = ReplicatedStorage:WaitForChild("Items")
+	local melee = Items:WaitForChild("melee")
+	local LocalPlayer = Players.LocalPlayer
+	local u37 = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+	local Humanoid = u37:WaitForChild("Humanoid")
+	local HumanoidRootPart = u37:WaitForChild("HumanoidRootPart")
+	local DroppedItems = workspace:WaitForChild("DroppedItems")
+	local t1 = {}
+	local t2 = {
+		[1] = 3,
+		[3] = Workspace.CurrentCamera
+	}
+	t2[2] = t2
+	LocalPlayer:GetMouse()
+	local v43 = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	local u44 = nil
+	pcall(function()
+		u44 = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+	end)
+	local u45
+	if u44 then
+		u45 = u44:CreateWindow({
+			Title = "Zeion HUB | Free 🌐 | Block spin 🔫",
+			Icon = "rbxassetid://109388351613854",
+			Author = "x2SAXZRLzzz",
+			Folder = "Zeion HUB Now",
+			Theme = "Dark",
+			Transparent = true,
+			Resizable = true,
+			Size = UDim2.fromOffset(650, 400),
+			KeyCode = Enum.KeyCode.G
+		})
+		u45:Tag({
+			Title = "Freemium",
+			Radius = 12,
+			Color = Color3.fromHex("#30ff6a")
+		})
+		u45:Tag({
+			Title = "block spin",
+			Radius = 12,
+			Color = Color3.fromHex("#30ff6a")
+		})
+	else
+		u45 = {
+			Tab = function(_)
+				return {
+					Section = function()
+					end,
+					Toggle = function()
+					end,
+					Slider = function()
+					end,
+					Button = function()
+					end,
+					Input = function()
+						return {}
+					end,
+					Divider = function()
+					end
+				}
+			end
+		}
+	end
+	local v46 = u45.ConfigManager:CreateConfig("CathubConfig")
+	local Send = nil
+	pcall(function()
+		Send = ReplicatedStorage:WaitForChild("Remotes", 5):WaitForChild("Send", 5)
+	end)
+	local drawing = Drawing.new("Line")
+	local u49 = false
+	local u50 = false
+	local u51 = nil
+	drawing.Thickness = 1
+	drawing.Color = Color3.fromRGB(255, 50, 50)
+	drawing.Transparency = 1
+	drawing.Visible = false
+	local v52 = not getgenv and function()
+		return _G
+	end or getgenv
+	local t3 = {}
+	local t4 = {}
+	local u55 = false
+	local u56 = false
+	local n1 = 10
+	local _state = state
+	local u59 = false
+	local u60 = nil
+	local u61 = nil
+	local u62 = nil
+	local connection = nil
+	local u64 = nil
+	v52().Sky = false
+	local v65 = v52()
+	v65.SkyAmount = 1500
+	local t5 = {
+		Common = Color3.fromRGB(255, 255, 255),
+		Uncommon = Color3.fromRGB(99, 255, 52),
+		Rare = Color3.fromRGB(51, 170, 255),
+		Epic = Color3.fromRGB(237, 44, 255),
+		Legendary = Color3.fromRGB(255, 150, 0),
+		Omega = Color3.fromRGB(255, 20, 51)
+	}
+	local u67 = v65
+	local t6 = {
+		[1] = 3,
+		[3] = nil
+	}
+	t6[2] = t6
+	local n2 = 0
+	local n3 = 0
+	local u71 = v65
+	local u72 = t5
+	local u73 = false
+	local u74 = false
+	local connection2 = nil
+	local u76 = nil
+	pcall(function()
+		local _getgc = getgc
+		for _, v in ipairs(_getgc(true)) do
+			local v192 = v
+			if typeof(v192) == "table" and rawget(v192, "event") and rawget(v192, "func") then
+				u76 = v192
+				return
+			end
+		end
+	end)
+	local function v77()
+		local PlayerGui = LocalPlayer:FindFirstChild("PlayerGui")
+		if not PlayerGui then
+			return 0.2
+		end
+		local NetworkStats = PlayerGui:FindFirstChild("NetworkStats")
+		if not NetworkStats then
+			return 0.2
+		end
+		local PingLabel = NetworkStats:FindFirstChild("PingLabel")
+		if not PingLabel then
+			return 0.2
+		end
+		local PingLabelText = PingLabel.Text
+		if typeof(PingLabelText) ~= "string" then
+			return 0.2
+		end
+		local num = tonumber(PingLabelText:match("%d+"))
+		if not num then
+			return 0.2
+		end
+		local v198 = num / 1000
+		if v198 < 0 then
+			return 0.2
+		end
+		if v198 > 2 then
+			return 0.2
+		end
+		return v198
+	end
+	local function v78(p11)
+		for _, v in ipairs(t4) do
+			if v == p11 then
+				return true
+			end
+		end
+		return false
+	end
+	local function v79()
+		local _Vector2 = Vector2
+		local n4 = 120
+		local v204 = t2[2][t2[1]]
+		local new = _Vector2.new
+		local ViewportSizeX = v204.ViewportSize.X
+		local v207 = t2[2][t2[1]]
+		local v208 = new(ViewportSizeX / 2, v207.ViewportSize.Y / 2)
+		local v209 = Players
+		local v210 = nil
+		local g227 = nil
+		local v226 = nil
+		for _, player in ipairs(v209:GetPlayers()) do
+			if player ~= LocalPlayer and player.Character then
+				local Head = player.Character:FindFirstChild("Head")
+				local Humanoid2 = player.Character:FindFirstChild("Humanoid")
+				local HumanoidRootPart2 = player.Character:FindFirstChild("HumanoidRootPart")
+				if Head and Humanoid2 and Humanoid2.Health > 0 and HumanoidRootPart2 then
+					local HeadPosition = Head.Position
+					local v217, v218 = t2[2][t2[1]]:WorldToViewportPoint(HeadPosition)
+					if v218 then
+						local _Vector2_2 = Vector2
+						local Y = v217.Y
+						local Magnitude = (_Vector2_2.new(v217.X, Y) - v208).Magnitude
+						local v222 = Magnitude <= 120
+						if v222 then
+							local playerName = player.Name
+							for _, v in ipairs(t4) do
+								if v == playerName then
+									v226 = true
+									g227 = true
+								end
+								if g227 then
+									break
+								end
+							end
+							if not g227 then
+								v226 = false
+							end
+							g227 = false
+							v222 = not v226
+						end
+						if v222 and Magnitude < n4 then
+							n4 = Magnitude
+							v210 = player
+						end
+					end
+				end
+			end
+		end
+		return v210
+	end
+	local function v80(p12, p13)
+		if not p12 then
+			return Vector3.zero
+		end
+		local v230 = v77() or game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue() / 1000
+		if v230 > 1 then
+			v230 = 0.2
+		end
+		local zero = Vector3.zero
+		if p13 then
+			zero = p13.AssemblyLinearVelocity or p13
+		end
+		return p12.Position + zero * v230 * 1.21
+	end
+	local function v81(p14)
+		u37 = p14
+		Humanoid = p14:WaitForChild("Humanoid")
+		HumanoidRootPart = p14:WaitForChild("HumanoidRootPart")
+		if u62 then
+			pcall(function()
+				u62:Disconnect()
+			end)
+		end
+		u62 = RunService.RenderStepped:Connect(function()
+		end)
+	end
+	local v82 = u51
+	local function v83(p15, p16)
+		if not p15 or not p16 then
+			return false
+		end
+		local direction = p16 - p15
+		if direction.Magnitude < 1 then
+			return false
+		end
+		local ignoredCharacters = {}
+		local localCharacter = LocalPlayer.Character
+		if localCharacter then
+			table.insert(ignoredCharacters, localCharacter)
+		end
+		if v82 then
+			table.insert(ignoredCharacters, v82.Character or v82)
+		end
+		local raycastResult = workspace:Raycast(p15, direction, RaycastParams.new())
+		if not raycastResult then
+			return false
+		end
+		local hitInstance = raycastResult.Instance
+		return hitInstance and not table.find(ignoredCharacters, hitInstance.Parent)
+	end
+	function Na()
+		local v360 = Char.get_hum()
+		if not v360 or v360.Health <= 0 then
+			return false
+		end
+		return v360:GetAttribute("HasBeenDowned") or v360:GetAttribute("IsDead")
+	end
+	function Oa()
+		local v364 = Char.current_char.get()
+		return v364 and v364:FindFirstChild("HumanoidRootPart")
+	end
+	function Qa()
+		if u59 then
+			return
+		end
+		local _task = task
+		u59 = true
+		_task.spawn(function()
+			while u59 and enabled and Na() do
+				local v1373 = Char.get_hum()
+				if v1373 and v1373.Health <= 0 then
+					return
+				end
+				local v1374 = Oa()
+				if v1374 and u64 then
+					local _math = math
+					local v1376 = _math.random() * _math.pi
+					local _Vector3 = Vector3
+					local v1378 = v1376 * 2
+					local v1379 = _Vector3.new(_math.cos(v1378), 0, (math.sin(v1378)))
+					local v1380 = u64
+					local v1381 = v1379 * 30
+					local Position = v1380.Position
+					local _CFrame = CFrame
+					local v1384 = Position + v1381
+					v1374.CFrame = _CFrame.new(v1384)
+					task.wait(0.05)
+					v1374.CFrame = u64
+				end
+				task.wait(0.1)
+			end
+		end)
+	end
+	local v84 = HumanoidRootPart
+	local t9 = {}
+	local function v86(...)
+		if not u76 or not u76.func then
+			return
+		end
+		local args = table.pack(...)
+		for index = 1, args.n do
+			local value = args[index]
+			if typeof(value) == "Instance" and value:IsA("Model") then
+				local children = value:GetChildren()
+				if #children == 0 then
+					local droppedItems = Workspace:FindFirstChild("DroppedItems")
+					if not droppedItems or not droppedItems:FindFirstChildWhichIsA("Model") then
+						return
+					end
+					args[index] = #children
+				end
+			end
+		end
+		u76.func += 1
+		local success, result = pcall(function()
+			local getRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Get")
+			return getRemote:InvokeServer(u76.func, table.unpack(args, 1, args.n))
+		end)
+		if not success then
+			warn("[NetGet Error]", result)
+		end
+		return result
+	end
+	local v87 = nil
+	function Sa()
+		if not v87 or not v84 then
+			return
+		end
+		local DroppedItems2 = Workspace:FindFirstChild("DroppedItems")
+		if not DroppedItems2 then
+			return
+		end
+		local timestamp = tick()
+		for _, item in ipairs(DroppedItems2:GetChildren()) do
+			if item:IsA("Model") then
+				local BasePart = item:FindFirstChildWhichIsA("BasePart")
+				if BasePart and (v84.Position - BasePart.Position).Magnitude <= 20 and timestamp - (t9[item] or 0) >= 0 then
+					t9[item] = timestamp
+					spawn(function()
+						v86("pickup_dropped_item", item)
+					end)
+				end
+			end
+		end
+	end
+	local function v88(p17, ...)
+		local _pcall = pcall
+		n5 = 162
+		local v410, v411 = _pcall(p17, ...)
+		return v410, v411
+	end
+	local _table = table
+	local v90 = if _table.unpack then _table.unpack else unpack
+	local function v91()
+		local v412 = nil
+		local v413 = nil
+		local s1 = nil
+		local GetChildren = nil
+		local _pcall = nil
+		local v417 = nil
+		local Character = nil
+		local s2 = nil
+		local _ipairs = nil
+		local v421 = nil
+		local n8 = 185
+		while task.wait() do
+			if n8 == 185 then
+				n8 = LocalPlayer and 142 or 176
+				continue
+			elseif n8 == 142 then
+				n8 = 176
+				Character = LocalPlayer.Character
+				continue
+			elseif n8 == 176 then
+				n8 = Character and 395 - n8 or 245
+				continue
+			elseif n8 == 219 then
+				n8 += 14
+				GetChildren = Character.GetChildren
+				_ipairs = ipairs
+				v412 = Character
+				continue
+			elseif n8 == 245 then
+				n8 = LocalPlayer and 168 or 12495 / n8
+				continue
+			elseif n8 == 233 then
+				n8 = 161
+				GetChildren = u3(GetChildren(v412))
+				continue
+			elseif n8 == 168 then
+				_ipairs = LocalPlayer
+				v412 = "Backpack"
+				n8 = 34608 / n8
+				GetChildren = _ipairs
+				_ipairs = _ipairs.FindFirstChild
+				continue
+			elseif n8 == 51 then
+				n8 = _ipairs and 165 - n8 or n8 + 57
+				continue
+			elseif n8 == 161 then
+				local v423, v424, v425 = _ipairs(u2(GetChildren))
+				_ipairs = v423
+				GetChildren = v424
+				local v426, v427
+				v426, v427, v412 = u4(_ipairs, GetChildren, v425)
+				_ipairs = v426
+				GetChildren = v427
+				v417, v421 = _ipairs(GetChildren, v412)
+				n8 = v417 == nil and 5 or 212
+				continue
+			elseif n8 == 206 then
+				n8 = 51
+				_ipairs = _ipairs(GetChildren, v412)
+				continue
+			elseif n8 == 114 then
+				v412 = _ipairs.GetChildren
+				n8 = 255 - n8
+				v417 = _ipairs
+				GetChildren = ipairs
+				continue
+			else
+				if n8 == 108 then
+								break
+							end
+				if n8 ~= 5 then
+								if n8 == 212 then
+									_pcall = pcall
+									local v428 = v421
+									function v413()
+										Character = v428
+										GetChildren = "Tool"
+										local v1395 = Character
+										local IsA = Character.IsA
+										_ipairs = v1395
+										n8 = 15
+										Character = IsA
+										return Character(_ipairs, GetChildren)
+									end
+									n8 = 415 - n8
+									continue
+								end
+								if n8 == 141 then
+									n8 = 6
+									v412 = u3(v412(v417))
+									continue
+								end
+								if n8 == 203 then
+									_pcall = _pcall(v413)
+									n8 = _pcall and 115 or 72
+									continue
+								end
+								if n8 == 6 then
+									local v429, v430, v431 = GetChildren(u2(v412))
+									GetChildren = v429
+									local v432
+									v432, v412, v417 = u4(GetChildren, v430, v431)
+									GetChildren = v432
+									v421, _pcall = GetChildren(v412, v417)
+									n8 = v421 == nil and 63 or 1164 / n8
+									continue
+								end
+								if n8 == 115 then
+									n8 = 3
+									_pcall = v421[2][v421[1]].IsA
+									v413 = v421[2][v421[1]]
+									s1 = "Tool"
+									continue
+								end
+								if n8 == 72 then
+									n8 = _pcall and 12888 / n8 or 201
+									continue
+								end
+								if n8 == 63 then
+									n8 = 108
+									continue
+								end
+								if n8 == 194 then
+									n8 = 36
+									v413 = pcall
+									local v433 = _pcall
+									function s1()
+										local v1397 = v433
+										GetChildren = "Tool"
+										Character = v1397
+										local IsA = Character.IsA
+										local v1399 = Character
+										Character = IsA
+										n8 = 27
+										_ipairs = v1399
+										return Character(_ipairs, GetChildren)
+									end
+									continue
+								end
+								if n8 == 3 then
+									n8 = 72
+									_pcall = _pcall(v413, s1)
+									continue
+								end
+								if n8 == 179 then
+									return v421[2][v421[1]]
+								end
+								if n8 == 201 then
+									v417, v421 = _ipairs(GetChildren, v412)
+									n8 = v417 == nil and 5 or 212
+									continue
+								end
+								if n8 == 36 then
+									v413 = v413(s1)
+									n8 = v413 and 172 or 163 - n8
+									continue
+								end
+								if n8 == 172 then
+									v413 = _pcall[2][_pcall[1]].IsA
+									s1 = _pcall[2][_pcall[1]]
+									n8 = 218
+									s2 = "Tool"
+									continue
+								end
+								if n8 == 127 then
+									n8 = v413 and 77 or n8 + -97
+									continue
+								end
+								if n8 == 218 then
+									n8 = 127
+									v413 = v413(s1, s2)
+									continue
+								end
+								if n8 == 77 then
+									return _pcall[2][_pcall[1]]
+								end
+								if n8 == 30 then
+									v421, _pcall = GetChildren(v412, v417)
+									continue
+								end
+								return
+							end
+				n8 += 240
+			end
+		end
+		return nil
+	end
+	local function v92(p18)
+		if not p18 then
+			return false
+		end
+		if p18.Name == "Fists" then
+			return true
+		end
+		local ReplicatedStorage2 = game:GetService("ReplicatedStorage")
+		local melee2 = ReplicatedStorage2:WaitForChild("Items"):WaitForChild("melee")
+		local throwable = ReplicatedStorage2:WaitForChild("Items"):WaitForChild("throwable")
+		if melee2:FindFirstChild(p18.Name) then
+			if not throwable:FindFirstChild(p18.Name) then
+				return true
+			end
+			return false
+		end
+		return false
+	end
+	local function v93(p19)
+		local t11 = {}
+		local Character = LocalPlayer.Character
+		local u441 = not Character or not Character.PrimaryPart
+		if u441 then
+			return t11
+		end
+		local PrimaryPartPosition = Character.PrimaryPart.Position
+		for _, player in pairs(Players:GetPlayers()) do
+			if player ~= LocalPlayer and player.Character and player.Character.PrimaryPart then
+				local ok, result = pcall(function()
+					u441 = player.Character.PrimaryPart
+					local v1400 = PrimaryPartPosition
+					local Position = u441.Position
+					u441 = v1400
+					Character = Position
+					return (Character - u441).Magnitude
+				end)
+				if ok and result and result <= p19 then
+					table.insert(t11, player)
+				end
+			end
+		end
+		return t11
+	end
+	local function v94(p20, ...)
+		local v449 = p20
+		local v450 = not v449 and 168 or 78
+		if not p20 then
+			return
+		end
+		local t12 = {}
+		u5(t12, 1, ...)
+		local ClassName = v449.ClassName
+		local u453 = t12
+		local v454 = ClassName == "RemoteEvent" and v450 + -28 or v450 + 126
+		if v454 == 50 then
+			if u76 then
+				if type(u76.event) == "number" then
+					local u455 = u76
+					local v456 = u76
+					local n9 = 167
+					u455.event = v456.event + 1
+					local v458 = u453
+					local v459 = v90
+					local v460 = v88
+					local function u461(...)
+						local v1402 = u76
+						local v1403 = v449
+						u461 = v1402
+						p20 = v1403
+						local v1404 = p20
+						local event = u461.event
+						local v1406 = u3(...)
+						local FireServer = p20.FireServer
+						u453 = v1404
+						u455 = event
+						n9 = 217
+						u461 = v1406
+						p20 = FireServer
+						p20(u453, u455, u2(u461))
+					end
+					u455 = v460
+					n9 += 44
+					local v462 = u3(v459(v458))
+					n9 = 332 - n9
+					u455(u461, u2(v462))
+					return
+				end
+				local v463 = n2
+				if n2 then
+					local n10 = 29
+					local v465 = v463 + 1
+					local v466 = v88
+					n2 = v465
+					local u467 = v466
+					local v468 = u453
+					local v469 = v90
+					local function u470(...)
+						local v1408 = v449
+						local v1409 = u3(...)
+						local v1410 = n2
+						p20 = v1408
+						u470 = v1409
+						n10 = 76
+						u467 = v1410
+						p20:FireServer(u467, u2(u470))
+					end
+					n10 = 242
+					local v471 = u3(v469(v468))
+					n10 = 363 - n10
+					u467(u470, u2(v471))
+					return
+				end
+				local n11 = 29
+				local v473 = v88
+				n2 = 1
+				local u474 = v473
+				local v475 = u453
+				local v476 = v90
+				local function u477(...)
+					local v1411 = v449
+					local v1412 = u3(...)
+					local v1413 = n2
+					p20 = v1411
+					u477 = v1412
+					n11 = 76
+					u474 = v1413
+					p20:FireServer(u474, u2(u477))
+				end
+				n11 = 242
+				local v478 = u3(v476(v475))
+				n11 = 363 - n11
+				u474(u477, u2(v478))
+				return
+			end
+			if u76 then
+				local u479 = u76
+				local v480 = u76
+				local n12 = 167
+				u479.event = v480.event + 1
+				local v482 = u453
+				local v483 = v90
+				local v484 = v88
+				local function u485(...)
+					local v1414 = u76
+					local v1415 = v449
+					u485 = v1414
+					p20 = v1415
+					local v1416 = p20
+					local event = u485.event
+					local v1418 = u3(...)
+					local FireServer = p20.FireServer
+					u453 = v1416
+					u479 = event
+					n12 = 217
+					u485 = v1418
+					p20 = FireServer
+					p20(u453, u479, u2(u485))
+				end
+				u479 = v484
+				n12 += 44
+				local v486 = u3(v483(v482))
+				n12 = 332 - n12
+				u479(u485, u2(v486))
+				return
+			end
+			local v487 = n2
+			if n2 then
+				local n13 = 29
+				local v489 = v487 + 1
+				local v490 = v88
+				n2 = v489
+				local u491 = v490
+				local v492 = u453
+				local v493 = v90
+				local function u494(...)
+					local v1420 = v449
+					local v1421 = u3(...)
+					local v1422 = n2
+					p20 = v1420
+					u494 = v1421
+					n13 = 76
+					u491 = v1422
+					p20:FireServer(u491, u2(u494))
+				end
+				n13 = 242
+				local v495 = u3(v493(v492))
+				n13 = 363 - n13
+				u491(u494, u2(v495))
+				return
+			end
+			local n14 = 29
+			local v497 = v88
+			n2 = 1
+			local u498 = v497
+			local v499 = u453
+			local v500 = v90
+			local function u501(...)
+				local v1423 = v449
+				local v1424 = u3(...)
+				local v1425 = n2
+				p20 = v1423
+				u501 = v1424
+				n14 = 76
+				u498 = v1425
+				p20:FireServer(u498, u2(u501))
+			end
+			n14 = 242
+			local v502 = u3(v500(v499))
+			n14 = 363 - n14
+			u498(u501, u2(v502))
+			return
+		end
+		if (v449.ClassName == "RemoteFunction") then
+			if u76 then
+				if type(u76.func) == "number" then
+					local v503 = u76
+					local u504 = u76
+					local func = v503.func
+					local n15 = 254
+					u504.func = func + 1
+					local function u507(...)
+						local v1426 = u76
+						local v1427 = v449
+						u507 = v1426
+						p20 = v1427
+						local func3 = u507.func
+						local v1429 = u3(...)
+						local v1430 = p20
+						local InvokeServer = p20.InvokeServer
+						u504 = func3
+						n15 = 220
+						u507 = v1429
+						u453 = v1430
+						p20 = InvokeServer
+						p20(u453, u504, u2(u507))
+					end
+					local v508 = u453
+					u504 = v88
+					local v509 = v90
+					n15 = 41148 / n15
+					local v510 = u3(v509(v508))
+					n15 += -41
+					u504(u507, u2(v510))
+					return
+				end
+				local v511 = n3
+				if n3 then
+					local n16 = 251
+					local v513 = v511 + 1
+					local v514 = v88
+					n3 = v513
+					local u515 = v514
+					local v516 = v90
+					local function u517(...)
+						local v1432 = v449
+						local v1433 = u3(...)
+						local v1434 = n3
+						p20 = v1432
+						u517 = v1433
+						n16 = 80
+						u515 = v1434
+						local v1435 = p20
+						local InvokeServer = p20.InvokeServer
+						u453 = v1435
+						p20 = InvokeServer
+						p20(u453, u515, u2(u517))
+					end
+					n16 = 153
+					local v518 = u453
+					n16 = 296 - n16
+					local v519 = u3(v516(v518))
+					n16 += -22
+					u515(u517, u2(v519))
+					return
+				end
+				local n17 = 251
+				local v521 = v88
+				n3 = 1
+				local u522 = v521
+				local v523 = v90
+				local function u524(...)
+					local v1437 = v449
+					local v1438 = u3(...)
+					local v1439 = n3
+					p20 = v1437
+					u524 = v1438
+					n17 = 80
+					u522 = v1439
+					local v1440 = p20
+					local InvokeServer = p20.InvokeServer
+					u453 = v1440
+					p20 = InvokeServer
+					p20(u453, u522, u2(u524))
+				end
+				n17 += -98
+				local v525 = u453
+				n17 = 296 - n17
+				local v526 = u3(v523(v525))
+				n17 += -22
+				u522(u524, u2(v526))
+				return
+			end
+			if u76 then
+				local v527 = u76
+				local u528 = u76
+				local func = v527.func
+				local n18 = 254
+				u528.func = func + 1
+				local function u531(...)
+					local v1442 = u76
+					local v1443 = v449
+					u531 = v1442
+					p20 = v1443
+					local func4 = u531.func
+					local v1445 = u3(...)
+					local v1446 = p20
+					local InvokeServer = p20.InvokeServer
+					u528 = func4
+					n18 = 220
+					u531 = v1445
+					u453 = v1446
+					p20 = InvokeServer
+					p20(u453, u528, u2(u531))
+				end
+				local v532 = u453
+				u528 = v88
+				local v533 = v90
+				n18 = 41148 / n18
+				local v534 = u3(v533(v532))
+				n18 += -41
+				u528(u531, u2(v534))
+				return
+			end
+			local v535 = n3
+			if n3 then
+				local n19 = 251
+				local v537 = v535 + 1
+				local v538 = v88
+				n3 = v537
+				local u539 = v538
+				local v540 = v90
+				local function u541(...)
+					local v1448 = v449
+					local v1449 = u3(...)
+					local v1450 = n3
+					p20 = v1448
+					u541 = v1449
+					n19 = 80
+					u539 = v1450
+					local v1451 = p20
+					local InvokeServer = p20.InvokeServer
+					u453 = v1451
+					p20 = InvokeServer
+					p20(u453, u539, u2(u541))
+				end
+				n19 = 153
+				local v542 = u453
+				n19 = 296 - n19
+				local v543 = u3(v540(v542))
+				n19 += -22
+				u539(u541, u2(v543))
+				return
+			end
+			local n20 = 251
+			local v545 = v88
+			n3 = 1
+			local u546 = v545
+			local v547 = v90
+			local function u548(...)
+				local v1453 = v449
+				local v1454 = u3(...)
+				local v1455 = n3
+				p20 = v1453
+				u548 = v1454
+				n20 = 80
+				u546 = v1455
+				local v1456 = p20
+				local InvokeServer = p20.InvokeServer
+				u453 = v1456
+				p20 = InvokeServer
+				p20(u453, u546, u2(u548))
+			end
+			n20 += -98
+			local v549 = u453
+			n20 = 296 - n20
+			local v550 = u3(v547(v549))
+			n20 += -22
+			u546(u548, u2(v550))
+			return
+		end
+		local v551 = u453
+		local v552 = v90
+		local v553 = v88
+		local v554 = u3(v552(v551))
+		v553(function(...)
+			if not v449.FireServer then
+			end
+			if v449.FireServer then
+				local v1458 = u3(...)
+				v449:FireServer(u2(v1458))
+				return
+			end
+			if not v449.InvokeServer then
+			end
+			if v449.InvokeServer then
+				local v1459 = v449
+				local v1460 = u3(...)
+				v1459:InvokeServer(u2(v1460))
+				return
+			end
+		end, u2(v554))
+	end
+	function _b()
+		local n21 = nil
+		local u556 = nil
+		if not Send then
+			return
+		end
+		local Character = LocalPlayer.Character
+		if not Character or not Character.PrimaryPart then
+			return
+		end
+		local u558 = v91()
+		local v559 = u558
+		if not v559 or not v92(v559) then
+			return
+		end
+		local ok, result = pcall(function()
+			return v559.Parent
+		end)
+		local u562 = ok
+		local u563 = result
+		if not u562 or u563 ~= LocalPlayer.Character then
+			return
+		end
+		local v564 = v93(20)
+		if #v564 == 0 then
+			return
+		end
+		local ok2, result2 = pcall(function()
+			return Character.PrimaryPart.Position
+		end)
+		if not ok2 or not result2 then
+			return
+		end
+		local t13 = {}
+		local t14 = {}
+		for _, v in pairs(v564) do
+			if v and v.Character and v.Character.PrimaryPart then
+				local Head = v.Character:FindFirstChild("Head")
+				local PrimaryPart = v.Character.PrimaryPart
+				if Head and PrimaryPart then
+					local v573 = v80(Head, PrimaryPart)
+					table.insert(t13, v)
+					table.insert(t14, v573)
+				end
+			end
+		end
+		if #t13 == 0 then
+			return
+		end
+		local v574 = t14[1]
+		local cFrame = CFrame.lookAt(result2, v574)
+		local t15 = {
+			[1] = "melee_attack",
+			[2] = v559,
+			[3] = t13,
+			[4] = cFrame,
+			[5] = 0.75
+		}
+		local v577 = v94
+		local v578 = v90
+		pcall(function()
+			local v1461 = v578
+			local v1462 = v577
+			local v1463 = t15
+			local v1464 = Send
+			u562 = v1461
+			n21 = 9
+			u556 = v1462
+			u563 = v1463
+			u558 = v1464
+			u556(u558, u562(u563))
+		end)
+	end
+	local u95 = false
+	function bb()
+		if u95 then
+			return
+		end
+		local _task = task
+		u95 = true
+		_task.spawn(function()
+			while u95 do
+				task.wait(0.4)
+				if _state and LocalPlayer and LocalPlayer.Character and LocalPlayer.Character.PrimaryPart then
+					pcall(_b)
+				end
+			end
+		end)
+	end
+	local v96 = HumanoidRootPart
+	local v97 = n1
+	local v98 = u37
+	local function v99(_, _)
+		if not v98 then
+			return
+		end
+	end
+	function db()
+		if not v96 then
+			return
+		end
+		local Position = v96.Position
+		local new = Vector3.new
+		local v584 = v97
+		local PositionY = Position.Y
+		local PositionX = Position.X
+		local PositionZ = Position.Z
+		local v588 = new(PositionX, PositionY - v584, PositionZ)
+		v96.CFrame = CFrame.new(v588)
+		local Y = v588.Y
+		local _Instance = Instance
+		u60 = Y
+		local v591 = _Instance.new("Sound")
+		v591.SoundId = "rbxassetid://95298029662868"
+		v591.Volume = 1
+		v591.PlayOnRemove = true
+		v591.Parent = v96
+		v591:Destroy()
+		v99(Position, 1.5)
+		v99(v588, 2)
+	end
+	function eb()
+	end
+	function gb()
+		local u592 = nil
+		local u593 = u592 and 142 or 208
+		if u592 then
+			local function u594()
+				u593 = 136
+				u592 = nil
+				local v1465 = u592
+				local Disconnect = u592.Disconnect
+				u594 = v1465
+				u592 = Disconnect
+				u592(u594)
+			end
+			u593 = 372 - u593
+			u592 = pcall
+			u592(u594)
+			u593 = 244
+			u594 = RunService
+			local v595 = u56
+			local v596 = HumanoidRootPart
+			u592 = u594.Heartbeat
+			u592 = u592:Connect(function()
+				local v1467 = v595
+				if v595 then
+					if u60 then
+						if v596 then
+							local v1469 = v596
+							local _math = math
+							local Position = v1469.Position
+							local v1472 = u60
+							if _math.abs(Position.Y - v1472) > 0.1 then
+								local v1473 = v596
+								local _CFrame = CFrame
+								local v1475 = u60
+								local PositionX = Position.X
+								v1473.CFrame = _CFrame.new(PositionX, v1475, Position.Z)
+								return
+							end
+							return
+						end
+						return
+					end
+					if u60 then
+						local v1477 = v596
+						local _math = math
+						local Position = v1477.Position
+						local v1480 = u60
+						if _math.abs(Position.Y - v1480) > 0.1 then
+							local v1481 = v596
+							local _CFrame = CFrame
+							local v1483 = u60
+							local PositionX = Position.X
+							v1481.CFrame = _CFrame.new(PositionX, v1483, Position.Z)
+							return
+						end
+						return
+					end
+					return
+				end
+				if ((335 - ((v1467 and 218) or 105)) == 115) then
+					if v596 then
+						local v1485 = v596
+						local _math = math
+						local Position = v1485.Position
+						local v1488 = u60
+						if _math.abs(Position.Y - v1488) > 0.1 then
+							local v1489 = v596
+							local _CFrame = CFrame
+							local v1491 = u60
+							local PositionX = Position.X
+							v1489.CFrame = _CFrame.new(PositionX, v1491, Position.Z)
+							return
+						end
+						return
+					end
+					return
+				end
+				if v595 then
+					local v1493 = v596
+					local _math = math
+					local Position = v1493.Position
+					local v1496 = u60
+					if _math.abs(Position.Y - v1496) > 0.1 then
+						local v1497 = v596
+						local _CFrame = CFrame
+						local v1499 = u60
+						local PositionX = Position.X
+						v1497.CFrame = _CFrame.new(PositionX, v1499, Position.Z)
+						return
+					end
+					return
+				end
+			end)
+			return
+		end
+		local v597 = RunService
+		local v598 = u56
+		local v599 = HumanoidRootPart
+		v597.Heartbeat:Connect(function()
+			local v1501 = v598
+			if v598 then
+				if u60 then
+					if v599 then
+						local v1503 = v599
+						local _math = math
+						local Position = v1503.Position
+						local v1506 = u60
+						if _math.abs(Position.Y - v1506) > 0.1 then
+							local v1507 = v599
+							local _CFrame = CFrame
+							local v1509 = u60
+							local PositionX = Position.X
+							v1507.CFrame = _CFrame.new(PositionX, v1509, Position.Z)
+							return
+						end
+						return
+					end
+					return
+				end
+				if u60 then
+					local v1511 = v599
+					local _math = math
+					local Position = v1511.Position
+					local v1514 = u60
+					if _math.abs(Position.Y - v1514) > 0.1 then
+						local v1515 = v599
+						local _CFrame = CFrame
+						local v1517 = u60
+						local PositionX = Position.X
+						v1515.CFrame = _CFrame.new(PositionX, v1517, Position.Z)
+						return
+					end
+					return
+				end
+				return
+			end
+			if ((335 - ((v1501 and 218) or 105)) == 115) then
+				if v599 then
+					local v1519 = v599
+					local _math = math
+					local Position = v1519.Position
+					local v1522 = u60
+					if _math.abs(Position.Y - v1522) > 0.1 then
+						local v1523 = v599
+						local _CFrame = CFrame
+						local v1525 = u60
+						local PositionX = Position.X
+						v1523.CFrame = _CFrame.new(PositionX, v1525, Position.Z)
+						return
+					end
+					return
+				end
+				return
+			end
+			if v598 then
+				local v1527 = v599
+				local _math = math
+				local Position = v1527.Position
+				local v1530 = u60
+				if _math.abs(Position.Y - v1530) > 0.1 then
+					local v1531 = v599
+					local _CFrame = CFrame
+					local v1533 = u60
+					local PositionX = Position.X
+					v1531.CFrame = _CFrame.new(PositionX, v1533, Position.Z)
+					return
+				end
+				return
+			end
+		end)
+	end
+	function kb(p23)
+		if not u73 or p23 == LocalPlayer then
+			return
+		end
+		local character = p23.Character
+		if not character or not character:FindFirstChild("HumanoidRootPart") then
+			return
+		end
+	end
+	function lb(p24)
+		if p24 then
+			if p24:IsA("ProximityPrompt") then
+				p24.HoldDuration = 1
+				p24.MaxActivationDistance = 20
+				return
+			end
+			return
+		end
+		
+	end
+	function mb(p25, p26)
+		local v626 = p25
+		if not p25 then
+			return
+		end
+		if v626:GetAttribute("__AutoFinishBusy") then
+		end
+		if v626:GetAttribute("__AutoFinishBusy") then
+			return
+		end
+		v626:SetAttribute("__AutoFinishBusy", true)
+		local _pcall = pcall
+		_pcall(function()
+			if v626.InputHoldBegin then
+				v626:InputHoldBegin()
+				return
+			end
+		end)
+		local n23 = 74
+		_pcall(function()
+			if v626.HoldBegin then
+				v626:HoldBegin()
+				return
+			end
+		end)
+		_pcall(function()
+			n23 = 16
+			p25 = v626.Trigger
+			if p25 then
+				local v1537 = v626
+				n23 = 188
+				p25 = v1537
+				p25:Trigger()
+				return
+			end
+		end)
+		n23 = 158
+		task.wait(p26)
+		n23 += -27
+		local _pcall3 = pcall
+		_pcall3(function()
+			if not v626.InputHoldEnd then
+			end
+			if v626.InputHoldEnd then
+				v626:InputHoldEnd()
+				return
+			end
+		end)
+		n23 += -2
+		n23 = 53
+		_pcall3(function()
+			n23 = 207
+			p25 = v626.HoldEnd
+			if p25 then
+				local v1538 = v626
+				n23 = 93
+				p25 = v1538
+				p25:HoldEnd()
+				return
+			end
+		end)
+		v626:SetAttribute("__AutoFinishBusy", nil)
+	end
+	function nb()
+		local t16 = {}
+		local g641 = nil
+		local v640 = nil
+		for _, child in pairs(workspace:GetChildren()) do
+			local player = Players:GetPlayerFromCharacter(child)
+			if player then
+				local playerName = player.Name
+				for _, v in ipairs(t4) do
+					if v == playerName then
+						v640 = true
+						g641 = true
+					end
+					if g641 then
+						break
+					end
+				end
+				if not g641 then
+					v640 = false
+				end
+				g641 = false
+				player = not v640
+			end
+			if player then
+				local HumanoidRootPart3 = child:FindFirstChild("HumanoidRootPart")
+				if HumanoidRootPart3 then
+					local FinishPrompt = HumanoidRootPart3:FindFirstChild("FinishPrompt")
+					if FinishPrompt then
+						lb(FinishPrompt)
+						table.insert(t16, FinishPrompt)
+					end
+				end
+			end
+		end
+		return t16
+	end
+	local function v100(p27)
+		local u645 = nil
+		local n24 = nil
+		local n25 = nil
+		local u648 = LocalPlayer
+		if p27 ~= u648 then
+			local function u649(p28)
+				local DescendantAdded = p28.DescendantAdded
+				n24 = 163
+				function u649(_)
+				end
+				u648 = DescendantAdded
+				u648:Connect(u649)
+				n24 = 38957 / n24
+				n25 = 5
+				u649 = "HumanoidRootPart"
+				u648 = p28:WaitForChild(u649, n25)
+				u645 = u648
+				n24 = u645 and 83 or 97
+				if u645 then
+					n24 = 8051 / n24
+					u645 = false
+					if u645 then
+						local v1542 = u648
+						local FindFirstChild = u648.FindFirstChild
+						u649 = v1542
+						u645 = FindFirstChild
+						n24 = 75
+						n25 = "FinishPrompt"
+						u645 = u645(u649, n25)
+						if u645 then
+							local _lb = lb
+							local v1545 = u645
+							n24 = 47
+							u649 = _lb
+							n25 = v1545
+							n24 = 611 / n24
+							u649(n25)
+							return
+						end
+						n24 = 13
+						return
+					end
+					n24 = 13
+					return
+				end
+				if u645 then
+					local v1546 = u648
+					local FindFirstChild = u648.FindFirstChild
+					u649 = v1546
+					u645 = FindFirstChild
+					n24 = 75
+					n25 = "FinishPrompt"
+					u645 = u645(u649, n25)
+					if u645 then
+						local _lb = lb
+						local v1549 = u645
+						n24 = 47
+						u649 = _lb
+						n25 = v1549
+						u649(n25)
+						return
+					end
+					return
+				end
+			end
+			n24 = 251
+			u648 = p27.CharacterAdded
+			local Connect = u648.Connect
+			u645 = u648
+			u648 = Connect
+			u648(u645, u649)
+			u648 = p27.Character
+			if u648 then
+				n24 = 68
+				u648 = p27.Character
+				function n25(_)
+				end
+				u645 = u648.DescendantAdded
+				u649 = u645
+				u645 = u645.Connect
+				u645(u649, n25)
+				n25 = "HumanoidRootPart"
+				n24 = 15
+				u645 = u648:FindFirstChild(n25)
+				u649 = u645
+				if u649 then
+					n24 = 216
+					u649 = false
+					if u649 then
+						u649 = u645.FindFirstChild
+						n24 = 114
+						n25 = u645
+						u649 = u649(n25, "FinishPrompt")
+						if u649 then
+							n25 = lb
+							n24 = 160
+							local v651 = u649
+							n24 = 247
+							n25(v651)
+							return
+						end
+						n24 = 247
+						return
+					end
+					n24 = 247
+					return
+				end
+				n24 = 216
+				if u649 then
+					u649 = u645.FindFirstChild
+					n24 = 114
+					n25 = u645
+					u649 = u649(n25, "FinishPrompt")
+					if u649 then
+						n25 = lb
+						n24 = 160
+						n25(u649)
+						return
+					end
+					return
+				end
+				return
+			end
+			return
+		end
+	end
+	function ob()
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player ~= LocalPlayer and player.Character then
+				local HumanoidRootPart4 = player.Character:FindFirstChild("HumanoidRootPart")
+				if HumanoidRootPart4 then
+					local FinishPrompt = HumanoidRootPart4:FindFirstChild("FinishPrompt")
+					if FinishPrompt then
+						lb(FinishPrompt)
+					end
+				end
+			end
+		end
+	end
+	function qb()
+		local u656 = nil
+		local n26 = nil
+		local function u658()
+			local _require = require
+			local v1552 = ReplicatedStorage
+			u656 = _require
+			local CrateSystem = v1552.Modules.Game.CrateSystem
+			n26 = 114
+			u658 = CrateSystem
+			u658 = u658.Crate
+			return u656(u658)
+		end
+		u656 = pcall
+		n26 = 218
+		local v659, v660 = u656(u658)
+		u656 = v659
+		u658 = v660
+		local v661 = u658
+		local v662 = u656
+		n26 = v662 and 25506 / n26 or 10
+		if n26 == 117 then
+			n26 = 1170 / n26
+			local spawn2 = task.spawn
+			n26 = 113
+			spawn2(function()
+				local spinning = v661.spinning
+				if not spinning then
+					return
+				end
+				while task.wait() do
+					local v1555 = not spinning.get() and 52 or 24
+					if v1555 ~= 52 then
+						break
+					end
+					local v1556 = 10036 / v1555
+					if v1556 ~= 193 then
+						break
+					end
+					local _task = task
+					_task.wait(0.05)
+				end
+				if spinning.get() then
+				end
+				if spinning.get() then
+					local _pcall = pcall
+					local n27 = 3
+					_pcall(function()
+						local skip_spin = v661.skip_spin
+						n27 = 35
+						spinning = skip_spin
+						spinning()
+					end)
+					return
+				end
+			end)
+			return
+		end
+		n26 = not v662 and 160 - n26 or 120
+		if n26 == 150 then
+			return
+		end
+		local spawn3 = task.spawn
+		n26 = 13560 / n26
+		spawn3(function()
+			local spinning = v661.spinning
+			if not spinning then
+				return
+			end
+			while true do
+				local v1562 = not spinning.get() and 52 or 24
+				if v1562 ~= 52 then
+					break
+				end
+				local v1563 = 10036 / v1562
+				if v1563 ~= 193 then
+					break
+				end
+				local _task = task
+				_task.wait(0.05)
+			end
+			if spinning.get() then
+			end
+			if spinning.get() then
+				local _pcall = pcall
+				local n28 = 3
+				_pcall(function()
+					local skip_spin = v661.skip_spin
+					n28 = 35
+					spinning = skip_spin
+					spinning()
+				end)
+				return
+			end
+		end)
+	end
+	local v101 = u67
+	local _qb = qb
+	function rb()
+		local Remotes2 = ReplicatedStorage:WaitForChild("Remotes", 5)
+		if not Remotes2 then
+			return
+		end
+		local Send2 = Remotes2:WaitForChild("Send", 5)
+		if Send2 then
+			if not Send2:IsA("RemoteEvent") then
+				return
+			end
+			local OnClientEvent = Send2.OnClientEvent
+			local v668 = v101
+			local v669 = _qb
+			local n29 = 89
+			OnClientEvent:Connect(function(...)
+				Remotes2 = v668
+				if Remotes2 then
+					local v1568 = v669
+					n29 = 117
+					Remotes2 = v1568
+					Remotes2()
+					return
+				end
+			end)
+			return
+		end
+	end
+	local function v103(p31)
+		local v672 = t3[p31] and 114 or 231
+		if t3[p31] then
+			return
+		end
+		local _Drawing = Drawing
+		local v674 = 231 - v672
+		local v675 = _Drawing.new("Text")
+		v675.Size = 16
+		v675.Center = true
+		local _ = v674 + 232
+		v675.Outline = true
+		local p31Name = p31.Name
+		local g681 = nil
+		local v680 = nil
+		for _, v in ipairs(t4) do
+			if v == p31Name then
+				v680 = true
+				g681 = true
+			end
+			if g681 then
+				break
+			end
+		end
+		if not g681 then
+			v680 = false
+		end
+		g681 = false
+		local v682 = v680 and 30 or 144
+		if v680 then
+			local _Color3 = Color3
+			local v684 = 3870 / v682
+			local fromRGB = _Color3.fromRGB
+			local _ = 273 - v684
+			local v687 = fromRGB(0, 255, 0)
+			if v687 then
+				v675.Color = v687
+				v675.Font = 4
+				local drawing2 = Drawing.new("Text")
+				drawing2.Size = 14
+				drawing2.Center = true
+				drawing2.Outline = true
+				drawing2.Color = Color3.fromRGB(255, 255, 255)
+				drawing2.Font = 4
+				local drawing3 = Drawing.new("Square")
+				drawing3.Filled = false
+				drawing3.Thickness = 1
+				drawing3.Color = Color3.fromRGB(0, 0, 0)
+				drawing3.Transparency = 0.9
+				drawing3.Visible = false
+				local drawing4 = Drawing.new("Square")
+				drawing4.Filled = true
+				drawing4.Transparency = 0.9
+				drawing4.Visible = false
+				local t17 = {
+					[1] = v675,
+					[2] = drawing2,
+					[3] = drawing3,
+					[4] = drawing4
+				}
+				local RenderStepped = RunService.RenderStepped
+				local v693 = LocalPlayer
+				local v694 = t2
+				local _ = v78
+				t3[p31] = {
+					conn = RenderStepped:Connect(function()
+						if not p31 or (not p31.Character or not p31.Character:FindFirstChild("HumanoidRootPart")) then
+							for _, v in pairs(t17) do
+								v.Visible = false
+							end
+							return
+						end
+						local Character = p31.Character
+						local v1572 = p31
+						local HumanoidRootPart5 = Character.HumanoidRootPart
+						v1572.Character:FindFirstChild("Humanoid")
+						if v693.Character and v693.Character:FindFirstChild("HumanoidRootPart") then
+							local _ = (HumanoidRootPart5.Position - v693.Character.HumanoidRootPart.Position).Magnitude
+						end
+						local v1575, v1576 = v694[2][v694[1]]:WorldToViewportPoint(HumanoidRootPart5.Position)
+						if not v1576 or v1575.Z <= 0 then
+							local v1577 = t17
+							for _, v in pairs(v1577) do
+								v.Visible = false
+							end
+							return
+						end
+						local X = v1575.X
+						local _ = v1575.Y - 15
+						drawing3.Visible = false
+						drawing4.Visible = false
+						v675.Visible = false
+						drawing2.Text = ""
+						local v1582 = drawing2
+						local _Vector2 = Vector2
+						local Y = v1575.Y
+						v1582.Position = _Vector2.new(X, Y + 20)
+						drawing2.Visible = false
+					end),
+					drawings = t17
+				}
+				return
+			end
+			v675.Color = Color3.fromRGB(255, 255, 255)
+			v675.Font = 4
+			local drawing5 = Drawing.new("Text")
+			drawing5.Size = 14
+			drawing5.Center = true
+			drawing5.Outline = true
+			drawing5.Color = Color3.fromRGB(255, 255, 255)
+			drawing5.Font = 4
+			local drawing6 = Drawing.new("Square")
+			drawing6.Filled = false
+			drawing6.Thickness = 1
+			drawing6.Color = Color3.fromRGB(0, 0, 0)
+			drawing6.Transparency = 0.9
+			drawing6.Visible = false
+			local drawing7 = Drawing.new("Square")
+			drawing7.Filled = true
+			drawing7.Transparency = 0.9
+			drawing7.Visible = false
+			local t18 = {
+				[1] = v675,
+				[2] = drawing5,
+				[3] = drawing6,
+				[4] = drawing7
+			}
+			local RenderStepped = RunService.RenderStepped
+			local v701 = LocalPlayer
+			local v702 = t2
+			local _ = v78
+			t3[p31] = {
+				conn = RenderStepped:Connect(function()
+					if not p31 or (not p31.Character or not p31.Character:FindFirstChild("HumanoidRootPart")) then
+						for _, v in pairs(t18) do
+							v.Visible = false
+						end
+						return
+					end
+					local Character = p31.Character
+					local v1588 = p31
+					local HumanoidRootPart6 = Character.HumanoidRootPart
+					v1588.Character:FindFirstChild("Humanoid")
+					if v701.Character and v701.Character:FindFirstChild("HumanoidRootPart") then
+						local _ = (HumanoidRootPart6.Position - v701.Character.HumanoidRootPart.Position).Magnitude
+					end
+					local v1591, v1592 = v702[2][v702[1]]:WorldToViewportPoint(HumanoidRootPart6.Position)
+					if not v1592 or v1591.Z <= 0 then
+						local v1593 = t18
+						for _, v in pairs(v1593) do
+							v.Visible = false
+						end
+						return
+					end
+					local X = v1591.X
+					local _ = v1591.Y - 15
+					drawing6.Visible = false
+					drawing7.Visible = false
+					v675.Visible = false
+					drawing5.Text = ""
+					local v1598 = drawing5
+					local _Vector2 = Vector2
+					local Y = v1591.Y
+					v1598.Position = _Vector2.new(X, Y + 20)
+					drawing5.Visible = false
+				end),
+				drawings = t18
+			}
+			return
+		end
+		local v704 = v680 and v682 + -118 or 44
+		
+		local v716 = v704 + -43
+		local fromRGB = Color3.fromRGB
+		local v718 = 27 - v716
+		v675.Color = fromRGB(255, 255, 255)
+		v675.Font = 4
+		local v719 = v718 + 20
+		local drawing11 = Drawing.new("Text")
+		drawing11.Size = 14
+		local v721 = v719 + -42
+		drawing11.Center = true
+		drawing11.Outline = true
+		drawing11.Color = Color3.fromRGB(255, 255, 255)
+		drawing11.Font = 4
+		local _ = 804 / v721
+		local drawing12 = Drawing.new("Square")
+		drawing12.Filled = false
+		drawing12.Thickness = 1
+		drawing12.Color = Color3.fromRGB(0, 0, 0)
+		drawing12.Transparency = 0.9
+		drawing12.Visible = false
+		local drawing13 = Drawing.new("Square")
+		drawing13.Filled = true
+		drawing13.Transparency = 0.9
+		drawing13.Visible = false
+		local t20 = {
+			[1] = v675,
+			[2] = drawing11,
+			[3] = drawing12,
+			[4] = drawing13
+		}
+		local RenderStepped = RunService.RenderStepped
+		local v727 = LocalPlayer
+		local v728 = t2
+		local _ = v78
+		t3[p31] = {
+			conn = RenderStepped:Connect(function()
+				if not p31 or (not p31.Character or not p31.Character:FindFirstChild("HumanoidRootPart")) then
+					for _, v in pairs(t20) do
+						v.Visible = false
+					end
+					return
+				end
+				local Character = p31.Character
+				local v1620 = p31
+				local HumanoidRootPart8 = Character.HumanoidRootPart
+				v1620.Character:FindFirstChild("Humanoid")
+				if v727.Character and v727.Character:FindFirstChild("HumanoidRootPart") then
+					local _ = (HumanoidRootPart8.Position - v727.Character.HumanoidRootPart.Position).Magnitude
+				end
+				local v1623, v1624 = v728[2][v728[1]]:WorldToViewportPoint(HumanoidRootPart8.Position)
+				if not v1624 or v1623.Z <= 0 then
+					local v1625 = t20
+					for _, v in pairs(v1625) do
+						v.Visible = false
+					end
+					return
+				end
+				local X = v1623.X
+				local _ = v1623.Y - 15
+				drawing12.Visible = false
+				drawing13.Visible = false
+				v675.Visible = false
+				drawing11.Text = ""
+				local v1630 = drawing11
+				local _Vector2 = Vector2
+				local Y = v1623.Y
+				v1630.Position = _Vector2.new(X, Y + 20)
+				drawing11.Visible = false
+			end),
+			drawings = t20
+		}
+	end
+	local drawing14
+	if not v43 then
+		drawing14 = Drawing.new("Circle")
+		drawing14.Color = Color3.fromRGB(255, 255, 255)
+		drawing14.Thickness = 1.4
+		drawing14.NumSides = 64
+		drawing14.Filled = false
+		drawing14.Transparency = 3
+		drawing14.Radius = 120
+		drawing14.Visible = false
+	else
+		local ScreenGui = Instance.new("ScreenGui")
+		ScreenGui.Name = "MobileFOV"
+		ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+		drawing14 = Instance.new("Frame")
+		drawing14.Size = UDim2.fromOffset(240, 240)
+		drawing14.AnchorPoint = Vector2.new(0.5, 0.5)
+		drawing14.Position = UDim2.fromScale(0.5, 0.5)
+		drawing14.BackgroundTransparency = 1
+		local UICorner = Instance.new("UICorner")
+		UICorner.CornerRadius = UDim.new(1, 0)
+		UICorner.Parent = drawing14
+		local UIStroke = Instance.new("UIStroke")
+		UIStroke.Color = Color3.fromRGB(255, 255, 255)
+		UIStroke.Thickness = 2
+		UIStroke.Transparency = 0.2
+		UIStroke.Parent = drawing14
+		drawing14.Parent = ScreenGui
+	end
+	local t21 = {}
+	local u109 = Vector3.new()
+	RunService.Heartbeat:Connect(function()
+		local v735 = Players
+		for _, player in ipairs(v735:GetPlayers()) do
+			if player ~= LocalPlayer and player.Character then
+				local Character = player.Character
+				local HumanoidRootPart9 = Character:FindFirstChild("HumanoidRootPart")
+				local Humanoid4 = Character:FindFirstChild("Humanoid")
+				if HumanoidRootPart9 and Humanoid4 and Humanoid4.Health > 0 then
+					t21[player] = t21[player] or {}
+					local insert = table.insert
+					local v742 = t21
+					local _os = os
+					insert(v742[player], {
+						time = _os.clock(),
+						pos = HumanoidRootPart9.Position
+					})
+					if #t21[player] > 6 then
+						table.remove(t21[player], 1)
+					end
+				else
+					t21[player] = nil
+				end
+			end
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		t21[player] = nil
+	end)
+	local function v110(p32)
+		local v746 = nil
+		if t21[p32] then
+			v746 = #nil < 2
+		end
+		if v746 then
+			return Vector3.new()
+		end
+		Vector3.new()
+		local v747 = #nil
+		if v747 ~= v747 then
+			return Vector3.new()
+		end
+		if v747 < 2 then
+			return Vector3.new()
+		end
+		local v748 = (nil)[2].time - (nil)[1].time
+		if v748 > 0 then
+			local _ = ((nil)[2].pos - (nil)[1].pos) / v748
+		end
+		if v747 < 3 then
+			return Vector3.new()
+		end
+	end
+	local function v111(p33, _)
+		if not p33 then
+			return Vector3.zero
+		end
+		local p33Parent = p33.Parent
+		if p33Parent then
+			local player = Players:GetPlayerFromCharacter(p33Parent)
+			if not player then
+				return p33.Position
+			end
+			local v754 = v110(player)
+			if v754 then
+				local v755 = v77
+				if v77 then
+					local v756 = v77()
+					if v756 then
+						if v756 < 0 then
+							return p33.Position + v754 * 0.1 * 1.2
+						end
+						return p33.Position + v754 * v756 * 1.2
+					end
+					return p33.Position + v754 * 0.1 * 1.2
+				end
+				if v77 then
+					if v755 < 0 then
+						return p33.Position + v754 * 0.1 * 1.2
+					end
+					return p33.Position + v754 * v755 * 1.2
+				end
+				return p33.Position + v754 * 0.1 * 1.2
+			end
+			local zero = Vector3.zero
+			local v758 = v77
+			if v77 then
+				local v759 = v77()
+				if v759 then
+					if v759 < 0 then
+						return p33.Position + zero * 0.1 * 1.2
+					end
+					return p33.Position + zero * v759 * 1.2
+				end
+				return p33.Position + zero * 0.1 * 1.2
+			end
+			if v77 then
+				if v758 < 0 then
+					return p33.Position + zero * 0.1 * 1.2
+				end
+				return p33.Position + zero * v758 * 1.2
+			end
+			return p33.Position + zero * 0.1 * 1.2
+		end
+		return p33.Position
+	end
+	local v112 = u37
+	local function v113()
+		if not v112 then
+			return false
+		end
+		local v760 = v112
+		local GetChildren = v760.GetChildren
+		u3(GetChildren(v760))
+	end
+	if nil then
+		pcall(function()
+			hookfunction(Send.FireServer, function(p35, ...)
+				local s3 = nil
+				local n30 = nil
+				local v1666 = nil
+				local u1667 = nil
+				local u1668 = nil
+				if p35 ~= Send then
+					local v1669 = u3(...)
+					return (nil)(p35, u2(v1669))
+				end
+				local t22 = {}
+				u5(t22, 1, ...)
+				local u1671 = t22
+				local u1672 = u49
+				if u1672 then
+					s3 = "shoot_gun"
+					u1668 = u1671[2]
+					u1672 = u1668 == s3
+				end
+				if u1672 then
+					u1672 = u51
+				end
+				if u1672 then
+					if u51.Character then
+						local Character = u51.Character
+						local FindFirstChild = Character.FindFirstChild
+						u1667 = Character
+						v1666 = FindFirstChild(u1667, "Head")
+						u1672 = v1666
+					end
+					if u51.Character then
+						local Character = u51.Character
+						u1667 = Character
+						v1666 = Character.FindFirstChild(u1667, "HumanoidRootPart")
+						u1668 = v1666
+					end
+					if u51.Character then
+						v1666 = u51.Character
+						u1667 = "Humanoid"
+						s3 = v1666:FindFirstChild(u1667)
+					end
+					if u1672 then
+						v1666 = u1668
+					end
+					if v1666 then
+						v1666 = s3[2][s3[1]]
+					end
+					if v1666 then
+						local v1676 = u1672[2][u1672[1]]
+						local v1677 = u1668
+						local v1678 = v111(v1676, v1677)
+						local v1679 = LocalPlayer
+						local u1680 = v1678
+						local u1681 = v1679
+						if u1681.Character then
+							local Character = LocalPlayer.Character
+							local FindFirstChild = Character.FindFirstChild
+							u1681 = Character
+							u1667 = FindFirstChild(u1681, "Head")
+						end
+						if u1667 then
+							u1681 = u1667.Position
+						end
+						if not u1681 then
+							u1681 = nil
+						end
+						if v113() then
+							local new = CFrame.new
+							local v1685 = u1680[2][u1680[1]]
+							u1671[4] = new(u1681, v1685)
+							local _math = math
+							local new2 = Vector3.new
+							local v1688 = _math.random(-2, 2)
+							local _math2 = math
+							local v1690 = v1688 * 0.03
+							local v1691 = _math2.random(-2, 2)
+							local _math3 = math
+							local v1693 = new2(v1690, v1691 * 0.03, _math3.random(-2, 2) * 0.03)
+							table.insert({}, {
+								[1] = {
+									Instance = u1672[2][u1672[1]],
+									Normal = Vector3.new(0, 1, 0),
+									Position = u1680[2][u1680[1]] + v1693
+								}
+							})
+							return
+						end
+						local v1694 = v83
+						local v1695 = u1680[2][u1680[1]]
+						local u1696 = v1694(u1681, v1695)
+						if u1696 then
+							local new = CFrame.new
+							local _math = math
+							u1671[4] = new(_math.huge, _math.huge, _math.huge)
+						else
+							local _CFrame = CFrame
+							local v1700 = u1680[2][u1680[1]]
+							u1671[4] = _CFrame.new(u1681, v1700)
+						end
+						local t23 = {}
+						local t24 = {}
+						local t25 = {}
+						t24.Instance = u1672[2][u1672[1]]
+						t24.Normal = Vector3.new(0, 1, 0)
+						t24.Position = u1680[2][u1680[1]]
+						t23[1] = t24
+						t25[1] = t23
+						u1671[5] = t25
+						local _pcall = pcall
+						local v1705 = u1680
+						local v1706 = LocalPlayer
+						local v1707 = Debris
+						local function u1708()
+							local _Instance = Instance
+							n30 = 201
+							u1671 = _Instance
+							local new = u1671.new
+							u1671 = "Part"
+							p35 = new
+							p35 = p35(u1671)
+							p35.Anchored = true
+							u1671 = false
+							local v2226 = p35
+							local v2227 = 6633 / n30
+							local v2228 = u1671
+							n30 = v2227
+							v2226.CanCollide = v2228
+							u1672 = Vector3
+							u1671 = u1672.new
+							u1672 = 0.08
+							local v2229 = v1705[2][v1705[1]]
+							local v2230 = v1706
+							local v2231 = u1672
+							u1680 = v2229
+							u1708 = v2230
+							u1668 = v2231
+							u1696 = u1708.Character
+							u1667 = u1696.Head.Position
+							s3 = u1680 - u1667
+							s3 = s3.Magnitude
+							u1671 = u1671(u1672, u1668, s3)
+							p35.Size = u1671
+							local _CFrame = CFrame
+							n30 = 239
+							u1668 = _CFrame
+							local v2233 = v1706
+							local new3 = u1668.new
+							u1667 = v2233
+							u1672 = new3
+							u1680 = u1667.Character
+							s3 = u1680.Head
+							local s3Position = s3.Position
+							local v2236 = v1705[2][v1705[1]]
+							u1668 = s3Position
+							s3 = v2236
+							u1672 = u1672(u1668, s3)
+							s3 = CFrame
+							local new4 = s3.new
+							local p35Size = p35.Size
+							s3 = 0
+							u1668 = new4
+							u1680 = 0
+							u1696 = p35Size
+							u1681 = u1696.Z
+							local v2239 = -u1681
+							n30 = 15
+							u1681 = 2
+							u1667 = v2239
+							u1667 /= u1681
+							u1668 = u1668(s3, u1680, u1667)
+							p35.CFrame = u1672 * u1668
+							u1668 = Enum
+							u1672 = u1668.Material
+							p35.Material = u1672.Neon
+							u1671 = 0.35
+							p35.Transparency = u1671
+							local v2240 = 3810 / n30
+							local _Color3 = Color3
+							n30 = v2240
+							u1672 = _Color3
+							local fromRGB = u1672.fromRGB
+							u1672 = 255
+							u1671 = fromRGB
+							u1668 = 0
+							s3 = 0
+							u1671 = u1671(u1672, u1668, s3)
+							p35.Color = u1671
+							u1671 = workspace
+							local v2243 = p35
+							local v2244 = n30 + -143
+							local v2245 = u1671
+							n30 = v2244
+							v2243.Parent = v2245
+							local v2246 = p35
+							local v2247 = v1707
+							s3 = 4
+							u1668 = v2246
+							u1671 = v2247
+							u1671:AddItem(u1668, s3)
+							return p35
+						end
+						u1696 = _pcall
+						local v1709, v1710 = u1696(u1708)
+						u1696 = v1709
+						u1708 = v1710
+						if s3[2][s3[1]] then
+							local v1711 = s3
+							local Health = s3[2][s3[1]].Health
+							local v1713 = u1696
+							local v1714 = u1708
+							local v1715 = Workspace
+							local v1716 = TweenService
+							local v1717 = Debris
+							local v1718 = u1672
+							spawn(function()
+								wait(0.1)
+								local v2248 = v1711[2][v1711[1]]
+								if v2248 then
+									local v2249 = v1711[2][v1711[1]]
+									v2248 = Health > v2249.Health
+								end
+								if v2248 then
+									if v1713[2][v1713[1]] and v1714[2][v1714[1]] then
+										v1714[2][v1714[1]].Color = Color3.fromRGB(0, 255, 0)
+									end
+									local v2250 = u51
+									for _, descendant in ipairs(v2250.Character:GetDescendants()) do
+										if descendant:IsA("BasePart") then
+											local Part = Instance.new("Part")
+											local _Vector3 = Vector3
+											Part.Size = descendant.Size + _Vector3.new(0.05, 0.05, 0.05)
+											Part.CFrame = descendant.CFrame
+											Part.Anchored = true
+											Part.CanCollide = false
+											Part.Material = Enum.Material.Neon
+											Part.Color = Color3.fromRGB(255, 0, 0)
+											Part.Transparency = 0.5
+											Part.Parent = v1715
+											local tweenInfo = TweenInfo.new(1.5, Enum.EasingStyle.Linear)
+											local t26 = {}
+											local v2257 = v1716
+											t26.Transparency = 1
+											v2257:Create(Part, tweenInfo, t26):Play()
+											v1717:AddItem(Part, 2)
+										end
+									end
+									if v1718[2][v1718[1]] then
+										local Part = Instance.new("Part")
+										Part.Size = Vector3.new(0.2, 0.2, 0.2)
+										local _Enum = Enum
+										Part.Shape = _Enum.PartType.Ball
+										Part.Material = _Enum.Material.Neon
+										Part.Color = Color3.fromRGB(255, 0, 0)
+										local _CFrame = CFrame
+										local v2261 = v1718[2][v1718[1]]
+										Part.CFrame = _CFrame.new(v2261.Position)
+										Part.Anchored = false
+										Part.CanCollide = false
+										Part.Parent = v1715
+										local BodyVelocity = Instance.new("BodyVelocity")
+										local _Vector3 = Vector3
+										local _math = math
+										BodyVelocity.Velocity = _Vector3.new(_math.random(-5, 5), math.random(5, 10), math.random(-5, 5))
+										BodyVelocity.P = 5000
+										BodyVelocity.MaxForce = Vector3.new(4000, 4000, 4000)
+										BodyVelocity.Parent = Part
+										v1717:AddItem(Part, 1)
+										return
+									end
+								elseif v1713[2][v1713[1]] and v1714[2][v1714[1]] then
+									v1714[2][v1714[1]].Color = Color3.fromRGB(255, 0, 0)
+								end
+							end)
+						end
+						u1668 = p35
+						s3 = unpack
+						u1680 = u1671
+						u1672 = nil
+						s3 = u3(s3(u1680))
+						return u1672(u1668, u2(s3))
+					end
+					local v1719 = p35
+					local _unpack = unpack
+					local v1721 = u1671
+					local v1722 = u3(_unpack(v1721))
+					return (nil)(v1719, u2(v1722))
+				end
+				local v1723 = p35
+				local _unpack = unpack
+				local v1725 = u1671
+				local v1726 = u3(_unpack(v1725))
+				return (nil)(v1723, u2(v1726))
+			end)
+		end)
+	end
+	local function updateAimVisuals()
+		pcall(function()
+			local aimEnabled = u49 or u50
+			if drawing14 then
+				drawing14.Visible = aimEnabled
+				if not v43 then
+					local camera = workspace.CurrentCamera
+					if camera then
+						drawing14.Position = Vector2.new(camera.ViewportSize.X / 2, camera.ViewportSize.Y / 2)
+					end
+				end
+			end
+			u51 = aimEnabled and v79() or nil
+			drawing.Visible = false
+			if not u50 or not u51 or not u51.Character then
+				return
+			end
+			local targetPart = u51.Character:FindFirstChild("Head") or u51.Character:FindFirstChild("HumanoidRootPart")
+			local camera = workspace.CurrentCamera
+			if not targetPart or not camera then
+				return
+			end
+			local screenPosition, onScreen = camera:WorldToViewportPoint(targetPart.Position)
+			if onScreen and screenPosition.Z > 0 then
+				drawing.From = Vector2.new(camera.ViewportSize.X / 2, camera.ViewportSize.Y / 2)
+				drawing.To = Vector2.new(screenPosition.X, screenPosition.Y)
+				drawing.Visible = true
+			end
+		end)
+	end
+	RunService.RenderStepped:Connect(updateAimVisuals)
+
+	local CharacterAdded = LocalPlayer.CharacterAdded
+	CharacterAdded:Connect(function(p36)
+		u37 = p36
+	end)
+	local Heartbeat = RunService.Heartbeat
+	Heartbeat:Connect(function()
+		local Sky = v52().Sky
+		if Sky then
+			local Character = LocalPlayer.Character
+			if Character then
+				if LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+					local HumanoidRootPart10 = LocalPlayer.Character.HumanoidRootPart
+					local HumanoidRootPart10Velocity = HumanoidRootPart10.Velocity
+					local v768 = math.rad(tick() * 1500 % 360)
+					local v769 = math.cos(v768)
+					local SkyAmount = v52().SkyAmount
+					local _math = math
+					local v772 = v769 * SkyAmount
+					local v773 = _math.sin(v768)
+					local SkyAmount2 = v52().SkyAmount
+					local _math4 = math
+					local v776 = v773 * SkyAmount2
+					local v777 = _math4.random(280, 480)
+					HumanoidRootPart10.Velocity = Vector3.new(v772, v777, v776)
+					RunService.RenderStepped:Wait()
+					HumanoidRootPart10.Velocity = HumanoidRootPart10Velocity
+					return
+				end
+				return
+			end
+			if Character then
+				local HumanoidRootPart11 = LocalPlayer.Character.HumanoidRootPart
+				local HumanoidRootPart11Velocity = HumanoidRootPart11.Velocity
+				local v780 = math.rad(tick() * 1500 % 360)
+				local v781 = math.cos(v780)
+				local SkyAmount = v52().SkyAmount
+				local _math = math
+				local v784 = v781 * SkyAmount
+				local v785 = _math.sin(v780)
+				local SkyAmount3 = v52().SkyAmount
+				local _math5 = math
+				local v788 = v785 * SkyAmount3
+				local v789 = _math5.random(280, 480)
+				HumanoidRootPart11.Velocity = Vector3.new(v784, v789, v788)
+				RunService.RenderStepped:Wait()
+				HumanoidRootPart11.Velocity = HumanoidRootPart11Velocity
+				return
+			end
+			return
+		end
+		do
+		end
+		local HumanoidRootPart12 = LocalPlayer.Character.HumanoidRootPart
+		local HumanoidRootPart12Velocity = HumanoidRootPart12.Velocity
+		local v793 = math.rad(tick() * 1500 % 360)
+		local v794 = math.cos(v793)
+		local SkyAmount = v52().SkyAmount
+		local _math = math
+		local v797 = v794 * SkyAmount
+		local v798 = _math.sin(v793)
+		local SkyAmount4 = v52().SkyAmount
+		local _math6 = math
+		local v801 = v798 * SkyAmount4
+		local v802 = _math6.random(280, 480)
+		HumanoidRootPart12.Velocity = Vector3.new(v797, v802, v801)
+		RunService.RenderStepped:Wait()
+		HumanoidRootPart12.Velocity = HumanoidRootPart12Velocity
+	end)
+	local Heartbeat2 = RunService.Heartbeat
+	Heartbeat2:Connect(function()
+		if not enabled then
+			return
+		end
+		local v803 = not Na() and 158 or 232
+		if Na() then
+			local v804 = Oa()
+			if v804 then
+				if not u64 then
+					local v805 = Oa()
+					if v805 then
+						local _Vector3 = Vector3
+						u64 = v805.CFrame + _Vector3.new(0, -55, 0)
+						v805.CFrame = u64
+					end
+					Qa()
+					return
+				end
+				Qa()
+				return
+			end
+			if v804 then
+				local v807 = Oa()
+				if v807 then
+					local _Vector3 = Vector3
+					u64 = v807.CFrame + _Vector3.new(0, -55, 0)
+					v807.CFrame = u64
+				end
+				Qa()
+				return
+			end
+			Qa()
+			return
+		end
+		if (((u64 and (v803 + -72)) or 189) == 86) then
+			local v809 = Oa()
+			if v809 then
+				local _Vector3 = Vector3
+				v809.CFrame = u64 + _Vector3.new(0, 55, 0)
+				u64 = nil
+				return
+			end
+			u64 = nil
+			return
+		end
+		u64 = nil
+	end)
+	RunService.Heartbeat:Connect(function()
+		local v811 = not LocalPlayer.Character
+		if v811 then
+			local Character = LocalPlayer.Character
+			if Character then
+					u37 = Character
+					HumanoidRootPart = u37:WaitForChild("HumanoidRootPart")
+					pcall(Sa)
+					return
+				end
+			u37 = LocalPlayer.CharacterAdded:Wait()
+			HumanoidRootPart = u37:WaitForChild("HumanoidRootPart")
+			pcall(Sa)
+			return
+		end
+		local Character = LocalPlayer.Character
+		local FindFirstChild = Character.FindFirstChild
+		if not (FindFirstChild(Character, "HumanoidRootPart")) then
+			local Character6 = LocalPlayer.Character
+			if Character6 then
+				u37 = Character6
+				HumanoidRootPart = u37:WaitForChild("HumanoidRootPart")
+				pcall(Sa)
+				return
+			end
+			u37 = LocalPlayer.CharacterAdded:Wait()
+			HumanoidRootPart = u37:WaitForChild("HumanoidRootPart")
+			pcall(Sa)
+			return
+		end
+		pcall(Sa)
+	end)
+	ContextActionService:BindAction("FlyUp", function(_, _, _)
+		return Enum.ContextActionResult.Pass
+	end, false, Enum.KeyCode.Space)
+	local v117 = u55
+	local v118 = HumanoidRootPart
+	local v119 = false
+	local RenderStepped = RunService.RenderStepped
+	RenderStepped:Connect(function(_)
+		if v119 then
+			if v117 then
+				local _Vector3 = Vector3
+				local v824 = v118
+				local v825 = v118
+				v824.Velocity = _Vector3.new(v825.Velocity.X, 40, v118.Velocity.Z)
+				return
+			end
+			return
+		end
+		if v119 then
+			local _Vector3 = Vector3
+			local v827 = v118
+			local v828 = v118
+			v827.Velocity = _Vector3.new(v828.Velocity.X, 40, v118.Velocity.Z)
+			return
+		end
+	end)
+	local CharacterAdded2 = LocalPlayer.CharacterAdded
+	CharacterAdded2:Connect(function(p41)
+		local Humanoid5 = p41:WaitForChild("Humanoid")
+		if connection then
+			connection:Disconnect()
+		end
+		connection = Humanoid5.Jumping:Connect(function(_)
+		end)
+	end)
+	LocalPlayer.CharacterAdded:Connect(v81)
+	if LocalPlayer.Character then
+		v81(LocalPlayer.Character)
+	end
+	local InputBegan = UserInputService.InputBegan
+	InputBegan:Connect(function(p42, p43)
+		if p43 then
+			return
+		end
+		local v834 = p42.KeyCode == Enum.KeyCode.G
+		if v834 then
+			if u44 then
+				if u45 then
+					if u45.Toggle then
+						u45:Toggle()
+						return
+					end
+					if u45.SetVisible then
+						u45:SetVisible(not u45.Visible)
+						return
+					end
+					return
+				end
+				return
+			end
+			if u44 then
+				if u45.Toggle then
+					u45:Toggle()
+					return
+				end
+				if u45.SetVisible then
+					u45:SetVisible(not u45.Visible)
+					return
+				end
+				return
+			end
+			return
+		end
+		if v834 then
+			if u45 then
+				if u45.Toggle then
+					u45:Toggle()
+					return
+				end
+				if u45.SetVisible then
+					u45:SetVisible(not u45.Visible)
+					return
+				end
+				return
+			end
+			return
+		end
+		
+	end)
+	local InputBegan2 = UserInputService.InputBegan
+	InputBegan2:Connect(function(p44, p45)
+		if p45 then
+			return
+		end
+		local v839 = p44.KeyCode == Enum.KeyCode.Z
+		if v839 then
+			return
+		end
+		if v839 then
+			eb()
+			return
+		end
+	end)
+	local CharacterAdded3 = LocalPlayer.CharacterAdded
+	CharacterAdded3:Connect(function(p46)
+		n5 = 57
+		u37 = p46
+		local HumanoidRootPart13 = p46:WaitForChild("HumanoidRootPart")
+		n5 = 225
+		HumanoidRootPart = HumanoidRootPart13
+		u60 = nil
+		local _gb = gb
+		u56 = false
+		_gb()
+	end)
+	gb()
+	local CharacterAdded4 = LocalPlayer.CharacterAdded
+	CharacterAdded4:Connect(function()
+		local _task = task
+		n5 = 24
+		_task.wait(1)
+		local _task2 = task
+		u95 = false
+		local wait2 = _task2.wait
+		n5 = 253 - n5
+		wait2(0.1)
+		local _bb = bb
+		n5 = 29
+		_bb()
+	end)
+	bb()
+	local weaponCatalog = {}
+	local playerHighlights = {}
+	local t27 = {
+		[1] = "gun",
+		[2] = "melee",
+		[3] = "throwable",
+		[4] = "consumable",
+		[5] = "farming",
+		[6] = "misc",
+		[7] = "rod",
+		[8] = "fish"
+	}
+	local v127 = nil
+	for i, v in ipairs(t27) do
+		v127 = i;
+		(function(p47)
+			local GetChildren = p47.GetChildren
+			for _, v2 in ipairs(GetChildren(p47)) do
+				if v2:IsA("Tool") then
+					local Handle = v2:FindFirstChild("Handle")
+					local v605 = v2:GetAttribute("DisplayName") or v2.Name
+					local v606 = v2:GetAttribute("ItemId") or (v2:GetAttribute("Id") or v2.Name)
+					local v607 = v2:GetAttribute("RarityName") or "Common"
+					local v608 = v2:GetAttribute("ImageId") or "rbxassetid://7072725737"
+					local v609 = nil
+					if Handle then
+						local SpecialMesh = Handle:FindFirstChildOfClass("SpecialMesh")
+						if SpecialMesh and SpecialMesh.MeshId ~= "" then
+							local TextureId = SpecialMesh.TextureId
+							local MeshId = SpecialMesh.MeshId
+							if not TextureId then
+								TextureId = ""
+							end
+							v609 = MeshId .. TextureId .. "_RARITY_" .. v607
+						elseif Handle:IsA("MeshPart") and Handle.MeshId ~= "" then
+							local TextureID = Handle.TextureID
+							local MeshId = Handle.MeshId
+							if not TextureID then
+								TextureID = ""
+							end
+							v609 = MeshId .. TextureID .. "_RARITY_" .. v607
+						end
+					end
+					if not v609 and v606 and v606 ~= "" and v606 ~= v2.Name then
+						v609 = "ITEMID_" .. v606 .. "_RARITY_" .. v607
+					end
+					if not v609 then
+						v609 = "NAME_" .. v605 .. "_" .. v2.Name .. "_RARITY_" .. v607
+					end
+					if weaponCatalog[v609] then
+						warn("Duplicate weapon key detected: " .. v609 .. " (Tool: " .. v2.Name .. ", Rarity: " .. v607 .. ")")
+					end
+					weaponCatalog[v609] = {
+						Name = v605,
+						Rarity = v607,
+						ImageId = v608,
+						ToolName = v2.Name
+					}
+				end
+			end
+		end)(ReplicatedStorage:WaitForChild("Items")[v])
+	end
+	if v127 ~= nil then
+		n5 = 196
+	end
+	Players.PlayerAdded:Connect(function(player)
+		local v848 = u73
+		local _kb = kb
+		local CharacterAdded5 = player.CharacterAdded
+		local Connect = CharacterAdded5.Connect
+		n5 = 99
+		Connect(CharacterAdded5, function()
+			if v848 then
+				wait(0.2)
+				local v1785 = player
+				_kb(v1785)
+				return
+			end
+		end)
+	end)
+	local PlayerRemoving = Players.PlayerRemoving
+	PlayerRemoving:Connect(function(p48)
+		if playerHighlights[p48] then
+			playerHighlights[p48]:Destroy()
+			playerHighlights[p48] = nil
+			return
+		end
+	end)
+	local v131 = nil
+	for i, player in ipairs(Players:GetPlayers()) do
+		v131 = i
+		v100(player)
+	end
+	if v131 ~= nil then
+		n5 = 33
+	end
+	local PlayerAdded = Players.PlayerAdded
+	PlayerAdded:Connect(v100)
+	task.spawn(function()
+		local _task = nil
+		local _nb = nil
+		local wait3 = nil
+		local v856 = nil
+		local v857 = nil
+		local spawn4 = nil
+		local u859 = nil
+		local n42 = 226
+		while task.wait() do
+			if n42 == 226 then
+				n42 = 2
+				continue
+			elseif n42 == 2 then
+				n42 = 211
+				_task = task
+				wait3 = _task.wait
+				_task = 0.4
+				continue
+			elseif n42 == 211 then
+				wait3(_task)
+				n42 += -209
+				continue
+			elseif n42 == 196 then
+				n42 += 4
+				wait3 = ipairs
+				_nb = nb
+				continue
+			elseif n42 == 200 then
+				n42 = 20
+				_nb = _nb()
+				_task = _nb
+				continue
+			elseif n42 == 20 then
+				local v861, v862, v863 = wait3(_task)
+				wait3 = v861
+				_task = v862
+				u859 = v863
+				local v864, v865, v866 = u4(wait3, _task, u859)
+				wait3 = v864
+				_task = v865
+				u859 = v866
+				_nb, v856 = wait3(_task, u859)
+				n42 = _nb == nil and 540 / n42 or 124 - n42
+				continue
+			elseif n42 == 27 then
+				n42 = 54 / n42
+				continue
+			elseif n42 == 104 then
+				n42 = 22880 / n42
+				local _task3 = task
+				local _mb = mb
+				local v869 = v856
+				spawn4 = _task3.spawn
+				function v857()
+										local v1786 = v869
+										local v1787 = _mb
+										_task = v1786
+										n42 = 133
+										wait3 = v1787
+										u859 = 1
+										wait3(_task, u859)
+									end
+				continue
+			elseif n42 == 220 then
+				n42 = 371 - n42
+				spawn4(v857)
+				continue
+			elseif n42 == 151 then
+				_nb, v856 = wait3(_task, u859)
+				continue
+			else
+				break
+			end
+		end
+	end)
+	rb()
+	ReplicatedStorage.ChildAdded:Connect(function(child)
+		n5 = 110
+		if child.Name == "Remotes" then
+			local _rb = rb
+			n5 = 218
+			_rb()
+			return
+		end
+	end)
+	local PlayerAdded2 = Players.PlayerAdded
+	PlayerAdded2:Connect(function(p49)
+		n5 = 22
+		local CharacterAdded6 = p49.CharacterAdded
+		local v874 = t3
+		local _ = v78
+		CharacterAdded6:Connect(function(p50)
+			if highlightEnabled then
+				local _createHighlight = createHighlight
+				playerHighlights[p49] = _createHighlight(p50)
+				local v1790 = v874[p49]
+				if v1790 then
+					if v874[p49].drawings then
+						local v1792 = v874[p49].drawings[1]
+						local p49Name = p49.Name
+						local g1797 = nil
+						local v1796 = nil
+						for _, v in ipairs(t4) do
+							if v == p49Name then
+								v1796 = true
+								g1797 = true
+							end
+							if g1797 then
+								break
+							end
+						end
+						if not g1797 then
+							v1796 = false
+						end
+						g1797 = false
+						if v1796 then
+							local color3 = Color3.fromRGB(0, 255, 0)
+							if color3 then
+								v1792.Color = color3
+								return
+							end
+							v1792.Color = Color3.fromRGB(255, 255, 255)
+							return
+						end
+						if v1796 then
+							v1792.Color = v1796
+							return
+						end
+						v1792.Color = Color3.fromRGB(255, 255, 255)
+						return
+					end
+					return
+				end
+				
+				return
+			end
+			local v1806 = v874[p49]
+			if v1806 then
+				if v874[p49].drawings then
+					local v1808 = v874[p49].drawings[1]
+					local p49Name = p49.Name
+					local g1813 = nil
+					local v1812 = nil
+					for _, v in ipairs(t4) do
+						if v == p49Name then
+							v1812 = true
+							g1813 = true
+						end
+						if g1813 then
+							break
+						end
+					end
+					if not g1813 then
+						v1812 = false
+					end
+					g1813 = false
+					if v1812 then
+						local color3 = Color3.fromRGB(0, 255, 0)
+						if color3 then
+							v1808.Color = color3
+							return
+						end
+						v1808.Color = Color3.fromRGB(255, 255, 255)
+						return
+					end
+					if v1812 then
+						v1808.Color = v1812
+						return
+					end
+					v1808.Color = Color3.fromRGB(255, 255, 255)
+					return
+				end
+				return
+			end
+			
+		end)
+	end)
+	local function cleanupPlayerEsp(player)
+		local entry = t3[player]
+		if not entry then
+			return
+		end
+		for _, drawingObject in pairs(entry.drawings or {}) do
+			pcall(function()
+				if drawingObject.Visible ~= nil then
+					drawingObject.Visible = false
+				end
+				if drawingObject.Remove then
+					drawingObject:Remove()
+				elseif drawingObject.Destroy then
+					drawingObject:Destroy()
+				end
+			end)
+		end
+		if entry.conn then
+			pcall(function()
+				entry.conn:Disconnect()
+			end)
+		end
+		t3[player] = nil
+	end
+	local PlayerRemoving2 = Players.PlayerRemoving
+	PlayerRemoving2:Connect(cleanupPlayerEsp)
+	task.spawn(function()
+		while task.wait(1) do
+			if highlightEnabled then
+				updateHighlights()
+			end
+		end
+	end);
+	(function()
+		for _, player in pairs(Players:GetPlayers()) do
+			if player ~= LocalPlayer and not t3[player] then
+				v103(player)
+			end
+		end
+		local v732 = LocalPlayer
+		local v733 = t3
+		local v734 = v103
+		Players.PlayerAdded:Connect(function(player)
+			local u1635 = nil
+			local n44 = nil
+			local v1637 = player
+			local u1638 = v732
+			if player ~= u1638 then
+				local v1639 = v733
+				local v1640 = v734
+				local function u1641()
+					local _task = task
+					n44 = 23
+					u1638 = _task
+					player = u1638.wait
+					u1638 = 0.1
+					player(u1638)
+					local v2216 = v1639
+					local v2217 = v1637
+					u1635 = v2216
+					u1641 = v2217
+					u1638 = u1635[u1641]
+					player = not u1638
+					n44 = player and n44 + 57 or 2507 / n44
+					if n44 == 80 then
+						local v2218 = v1637
+						local v2219 = v1640
+						u1638 = v2218
+						n44 = 138
+						player = v2219
+						player(u1638)
+						return
+					end
+				end
+				n44 = 118
+				u1638 = v1637.CharacterAdded
+				local Connect = u1638.Connect
+				u1635 = u1638
+				u1638 = Connect
+				u1638(u1635, u1641)
+				u1638 = v1637.Character
+				if u1638 then
+					n44 = 51
+					u1635 = v733[v1637]
+					u1638 = not u1635
+					if u1638 then
+						u1635 = task
+						n44 = 11
+						u1638 = u1635.wait
+						u1635 = 0.1
+						u1638(u1635)
+						u1635 = v1637
+						u1638 = v734
+						n44 = 85
+						u1638(u1635)
+						return
+					end
+					n44 = 85
+					return
+				end
+				n44 = 51
+				if u1638 then
+					u1635 = task
+					n44 = 11
+					u1638 = u1635.wait
+					u1635 = 0.1
+					u1638(u1635)
+					u1635 = v1637
+					u1638 = v734
+					u1638(u1635)
+					return
+				end
+				return
+			end
+		end)
+		Players.PlayerRemoving:Connect(cleanupPlayerEsp)
+	end)()
+	local v137 = u45:Tab({
+		Title = "COMBAT:",
+		Icon = "crosshair"
+	})
+	v137:Section({
+		Title = "GUN:"
+	})
+	v46:Register("SilentAim", v137:Toggle({
+		Title = "Silent Aim",
+		Default = false,
+		Callback = function(p52)
+			u49 = p52
+			u51 = nil
+		end
+	}))
+	v46:Register("SilentAimAttach", v137:Toggle({
+		Title = "Red Line Lock",
+		Default = false,
+		Callback = function(p53)
+			u50 = p53
+			u51 = nil
+		end
+	}))
+	v46:Register("FOVRadius", v137:Slider({
+		Title = "FOV: ",
+		Step = 1,
+		Value = {
+			Min = 20,
+			Max = 800,
+			Default = 120
+		},
+		Callback = function(p54)
+			local _tonumber = tonumber
+			n5 = 177
+			n5 = _tonumber(p54) and 2478 / n5 or 248
+			if n5 == 14 then
+				return
+			end
+			n5 = 14
+		end
+	}))
+	v46:Register("FriendsList", v137:Input({
+		Title = "Safe Friend",
+		Desc = "",
+		Value = "",
+		InputIcon = "shield-check",
+		Type = "Input",
+		Placeholder = "",
+		Callback = function(p55)
+			local _string = string
+			t4 = {}
+			local v900, v901, v902 = _string.gmatch(p55, "%S+")
+			local v903, v904, v905 = u4(v900, v901, v902)
+			local v906 = v903(v904, v905)
+			local v907 = v906
+			local g916 = nil
+			local v915 = nil
+			if v907 ~= nil then
+				repeat
+					table.insert(t4, v906)
+					v907 = v903(v904, v907)
+				until v907 == nil
+			end
+			local v908 = Players
+			for _, player in pairs(v908:GetPlayers()) do
+				if t3[player] and t3[player].drawings then
+					local v911 = t3[player].drawings[1]
+					local playerName = player.Name
+					for _, v in ipairs(t4) do
+						if v == playerName then
+							v915 = true
+							g916 = true
+						end
+						if g916 then
+							break
+						end
+					end
+					if not g916 then
+						v915 = false
+					end
+					g916 = false
+					v911.Color = v915 and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(255, 255, 255)
+				end
+			end
+		end
+	}))
+	pcall(function()
+		local v917 = v137
+		n5 = 204
+		v917:Divider()
+	end)
+	local v138 = u45:Tab({
+		Title = "WEAPON:",
+		Icon = "layers"
+	})
+	local t28 = {
+		Title = "MODS:"
+	}
+	v138:Section(t28)
+	local gun = ReplicatedStorage:WaitForChild("Items"):WaitForChild("gun")
+	v52().FireRateValue = 1000
+	v52().AccuracyValue = 1
+	v52().RecoilValue = 0
+	v52().Durability = 999999999
+	v52().Auto = true
+	v52().automatic = t28
+	v52().AutoValue = t28
+	v52().GunModsAutoApply = false
+	local function v141(p56)
+		if not p56 then
+			return false
+		end
+		if not p56:IsA("Tool") or 210 then
+			return false
+		end
+		local p56Name = p56.Name
+		local v923 = gun:FindFirstChild(p56Name) ~= nil
+		if v923 then
+			return v923
+		end
+		local p56Name2 = p56.Name
+		local v928 = p56Name2:match("Gun")
+		if v928 then
+			return v928
+		end
+		return (p56:FindFirstChild("Handle"))
+	end
+	local function v142_(p57, p58, p59)
+		local v935 = p57
+		local v936 = p58
+		local v937 = p59
+		local v938 = v935
+		local v939 = v938 and 184 or 119
+		if v938 then
+			if v935.SetAttribute then
+				local _pcall = pcall
+				local u941 = 189 + 58
+				_pcall(function()
+					local v1829 = v935
+					local v1830 = v937
+					local v1831 = v936
+					u941 = 18
+					p57 = v1829
+					_pcall = v1830
+					p59 = v1831
+					local v1832 = p57
+					local SetAttribute = p57.SetAttribute
+					p58 = v1832
+					p57 = SetAttribute
+					p57(p58, p59, _pcall)
+				end)
+				return
+			end
+			return
+		end
+		local v942 = v938 and v939 + 68 or 247
+		if v942 == 187 then
+			local _pcall = pcall
+			local v944 = v942 + 2
+			local u945 = _pcall
+			local u946 = v944 + 58
+			u945(function()
+				local v1834 = v935
+				local v1835 = v937
+				local v1836 = v936
+				u946 = 18
+				p57 = v1834
+				u945 = v1835
+				p59 = v1836
+				local v1837 = p57
+				local SetAttribute = p57.SetAttribute
+				p58 = v1837
+				p57 = SetAttribute
+				p57(p58, p59, u945)
+			end)
+			return
+		end
+	end
+	local function v143(p60)
+		local Attributes = p60:GetAttributes()
+		local t29 = {}
+		local v950, v951, v952 = pairs(Attributes)
+		local v953, v954, v955 = u4(v950, v951, v952)
+		local v956, _ = v953(v954, v955)
+		local v958 = v956
+		local v959 = v958 == nil and 97 or 242
+		if v958 == nil then
+			table.sort(t29)
+			if -t29 >= 11 then
+				return
+			end
+			return
+		end
+		repeat
+			local _table2 = table
+			local v961 = v959 + -103
+			local insert = _table2.insert
+			local v963 = 30441 / v961
+			insert(t29, v956)
+			local v964
+			v956, v964 = v953(v954, v958)
+			v959 = v956 == nil and v963 + -122 or 242
+		until v959 ~= 242
+		table.sort(t29)
+		if -t29 >= 11 then
+			return
+		end
+	end
+	local function v144(p61)
+		local v968 = p61
+		local u969 = not v968
+		local u970 = u969 and 181 or 171
+		if u969 then
+			return
+		end
+		local v974 = u970 + -94
+		local u975 = v968
+		local v976 = v141(u975)
+		local v977 = v974 + 104
+		local u978 = not v976
+		local u979 = u978 and 245 - v977 or v977 + -77
+		if u979 == 64 then
+			return
+		end
+		local v980 = v52
+		local function u981()
+			local v1888 = v980
+			local v1889 = v968
+			u981 = "fire_rate"
+			u979 = 110
+			u975 = v1888
+			p61 = v1889
+			u975 = u975()
+			local v1890 = 24640 / u979
+			local FireRateValue = u975.FireRateValue
+			local SetAttribute = p61.SetAttribute
+			local v1893 = p61
+			u979 = v1890
+			u975 = FireRateValue
+			p61 = SetAttribute
+			u978 = v1893
+			p61(u978, u981, u975)
+			local v1894 = v968
+			local v1895 = v980
+			p61 = v1894
+			u981 = "accuracy"
+			u975 = v1895
+			u975 = u975()
+			local v1896 = p61
+			local SetAttribute6 = p61.SetAttribute
+			local AccuracyValue = u975.AccuracyValue
+			u978 = v1896
+			u979 = 226
+			p61 = SetAttribute6
+			u975 = AccuracyValue
+			u979 = 48138 / u979
+			p61(u978, u981, u975)
+			local v1899 = v980
+			local v1900 = v968
+			u975 = v1899
+			p61 = v1900
+			u981 = "Recoil"
+			local v1901 = 413 - u979
+			local v1902 = u975()
+			u979 = v1901
+			u975 = v1902
+			local SetAttribute7 = p61.SetAttribute
+			local RecoilValue = u975.RecoilValue
+			local v1905 = p61
+			p61 = SetAttribute7
+			u975 = RecoilValue
+			u978 = v1905
+			u979 = 46600 / u979
+			p61(u978, u981, u975)
+			local v1906 = v968
+			local v1907 = v980
+			u981 = "Durability"
+			p61 = v1906
+			u975 = v1907
+			u975 = u975()
+			local v1908 = 480 - u979
+			local v1909 = p61
+			local SetAttribute8 = p61.SetAttribute
+			local Durability = u975.Durability
+			u979 = v1908
+			u978 = v1909
+			p61 = SetAttribute8
+			u975 = Durability
+			p61(u978, u981, u975)
+			local v1912 = 51376 / u979
+			local v1913 = v968
+			local v1914 = v980
+			u981 = "automatic"
+			u979 = v1912
+			p61 = v1913
+			u975 = v1914
+			local v1915 = 42848 / u979
+			local v1916 = u975()
+			u979 = v1915
+			u975 = v1916
+			local SetAttribute9 = p61.SetAttribute
+			local AutoValue = u975.AutoValue
+			local v1919 = p61
+			p61 = SetAttribute9
+			u975 = AutoValue
+			u978 = v1919
+			p61(u978, u981, u975)
+		end
+		u979 = 105
+		u978 = pcall
+		u978(u981)
+		u981 = task
+		u979 = 244
+		local v982 = v142_
+		u978 = u981.spawn
+		function u981()
+			local GetAttributes = nil
+			local v1921 = nil
+			local n52 = nil
+			local t31 = nil
+			local n53 = nil
+			local v1925 = nil
+			local v1926 = nil
+			local v1927 = nil
+			local n55 = nil
+			local n54 = nil
+			local v1930 = nil
+			local insert = nil
+			local n51 = 184
+			while task.wait() do
+				while n51 == 184 do
+					n52 = 20
+					n53 = 1
+					n54 = 1
+					n51 = n52 ~= n52 and 81 or 123
+				end
+				if n51 == 81 then
+					break
+				end
+				if n51 ~= 123 then
+					if n51 == 80 then
+						n51 = n52 < n54 and 81 or 238
+						continue
+					end
+					if n51 == 238 then
+						n51 = n53 ~= n53 and 193 or 208
+						continue
+					end
+					if n51 == 193 then
+						n51 = n54 < n52 and n51 + -112 or 234
+						continue
+					end
+					if n51 == 208 then
+						n51 = n53 <= 0 and n51 + -15 or 442 - n51
+						continue
+					end
+					if n51 == 234 then
+						n51 = 236
+						v1930 = v968
+						GetAttributes = v1930.GetAttributes
+						continue
+					end
+					if n51 == 236 then
+						v1930 = GetAttributes(v1930)
+						n51 = 14
+						t31 = {}
+						GetAttributes = pairs
+						continue
+					end
+					if n51 == 14 then
+						local v1933, v1934, v1935 = GetAttributes(v1930)
+						local v1936
+						GetAttributes, v1930, v1936 = u4(v1933, v1934, v1935)
+						v1925 = GetAttributes(v1930, v1936)
+						n51 = v1925 == nil and 2800 / n51 or n51 + 213
+						continue
+					end
+					if n51 == 200 then
+						v1930 = t31
+						n51 += -198
+						GetAttributes = table.sort
+						continue
+					end
+					if n51 == 227 then
+						n51 = 140
+						v1921 = n55
+						insert = table.insert
+						v1926 = t31
+						continue
+					end
+					if n51 == 2 then
+						GetAttributes(v1930)
+						v1930 = 11
+						GetAttributes = #t31
+						n51 = v1930 <= GetAttributes and 396 / n51 or 153 - n51
+						continue
+					end
+					if n51 == 140 then
+						n51 = 223
+						insert(v1926, v1921)
+						continue
+					end
+					if n51 == 198 then
+						v1930 = 1
+						v1925 = 5
+						GetAttributes = t31[11]
+						n55 = 1
+						n51 = v1925 ~= v1925 and 349 - n51 or 247
+						continue
+					end
+					if n51 == 151 then
+						n51 = 10117 / n51
+						GetAttributes = task.wait
+						v1930 = 0.1
+						continue
+					end
+					if n51 == 223 then
+						v1925 = GetAttributes(v1930, v1925)
+						n51 = v1925 == nil and 200 or 227
+						continue
+					end
+					if n51 == 247 then
+						n51 = n55 > 0 and 231 or 113
+						continue
+					end
+					if n51 == 67 then
+						n51 += 102
+						GetAttributes(v1930)
+						continue
+					end
+					if n51 == 231 then
+						n51 = v1925 < v1930 and 151 or n51 + -118
+						continue
+					end
+					if n51 == 113 then
+						n51 = n55 ~= n55 and 78 or 5311 / n51
+						continue
+					end
+					if n51 == 169 then
+						n54 += n53
+						n51 = n53 > 0 and 36504 / n51 or 232
+						continue
+					end
+					if n51 == 78 then
+						n51 = v1930 < v1925 and n51 + 73 or 38
+						continue
+					end
+					if n51 == 47 then
+						n51 = n55 <= 0 and 3666 / n51 or 38
+						continue
+					end
+					if n51 == 216 then
+						n51 = n52 < n54 and 81 or 448 - n51
+						continue
+					end
+					if n51 == 232 then
+						n51 = n53 <= 0 and n51 + -184 or 92
+						continue
+					end
+					if n51 == 38 then
+						v1926 = GetAttributes
+						v1921 = true
+						insert = v968
+						n51 = 120
+						v1927 = v982
+						continue
+					end
+					if n51 == 48 then
+						n51 = n54 < n52 and 81 or n51 + 44
+						continue
+					end
+					if n51 == 92 then
+						n51 = n53 ~= n53 and 7452 / n51 or 21528 / n51
+						continue
+					end
+					if n51 == 120 then
+						n51 = 350 - n51
+						v1927(insert, v1926, v1921)
+						insert = 0.01
+						v1927 = task.wait
+						continue
+					end
+					if n51 == 230 then
+						n51 = 50
+						v1927(insert)
+						continue
+					end
+					if n51 == 50 then
+						v1930 += n55
+						n51 = n55 > 0 and 7 or n51 + 48
+						continue
+					end
+					if n51 == 7 then
+						n51 = v1925 < v1930 and 151 or 98
+						continue
+					end
+					if n51 == 98 then
+						n51 = n55 <= 0 and 9702 / n51 or 138
+						continue
+					end
+					if n51 == 99 then
+						n51 = v1930 < v1925 and 151 or 237 - n51
+						continue
+					end
+					if n51 == 138 then
+						continue
+					end
+					return
+				end
+				n51 = n53 > 0 and 80 or 361 - n51
+			end
+		end
+		u978(u981)
+		u979 = 132
+		u981 = task
+		u978 = u981.wait
+		u981 = 0.5
+		u978(u981)
+		u978 = v143
+		u979 = 96
+		u981 = v968
+		u978(u981)
+	end
+	RunService.Heartbeat:Connect(function()
+		if not v52().GunModsAutoApply then
+			return
+		end
+		local Character = LocalPlayer.Character
+		if not Character then
+			return
+		end
+		local GetChildren = Character.GetChildren
+		for _, v in ipairs(GetChildren(Character)) do
+			if v:IsA("Tool") and v141(v) then
+				pcall(v144, v)
+			end
+		end
+	end)
+	local CharacterAdded7 = LocalPlayer.CharacterAdded
+	CharacterAdded7:Connect(function(p62)
+		local n57 = nil
+		local wait4 = nil
+		local v990 = nil
+		local s4 = nil
+		local v992 = nil
+		local IsA = nil
+		local v994 = nil
+		local n56 = 93
+		while task.wait() do
+			if n56 == 93 then
+				n56 = 167
+				wait4 = task.wait
+				n57 = 1
+				continue
+			elseif n56 == 167 then
+				n56 = 120
+				wait4(n57)
+				continue
+			elseif n56 == 120 then
+				n56 = 233
+				wait4 = task.wait
+				n57 = 0.1
+				continue
+			elseif n56 == 233 then
+				n56 += -223
+				wait4(n57)
+				n57 = p62.GetChildren
+				v994 = p62
+				wait4 = ipairs
+				continue
+			elseif n56 == 10 then
+				n56 += 11
+				n57 = u3(n57(v994))
+				continue
+			elseif n56 == 21 then
+				local v996, v997, v998 = wait4(u2(n57))
+				wait4, n57, v994 = u4(v996, v997, v998)
+				local v999
+				v999, v992 = wait4(n57, v994)
+				n56 = v999 == nil and 121 or 78 - n56
+				continue
+			elseif n56 == 121 then
+				n56 = 171 - n56
+				v994 = v52
+				continue
+			elseif n56 == 57 then
+				n56 = 114
+				s4 = "Tool"
+				v990 = v992
+				IsA = v992.IsA
+				continue
+			elseif n56 == 50 then
+				v994 = v994()
+				n56 = not v994.GunModsAutoApply and 238 or 6000 / n56
+				continue
+			elseif n56 == 114 then
+				IsA = IsA(v990, s4)
+				n56 = IsA and n56 + 65 or 290 - n56
+				continue
+			else
+				if n56 == 238 then
+								break
+							end
+				if n56 ~= 179 then
+								if n56 == 176 then
+									n56 = IsA and 27280 / n56 or 24288 / n56
+									continue
+								end
+								if n56 == 151 then
+									n56 = 176
+									IsA = IsA(v990)
+									continue
+								end
+								if n56 == 155 then
+									v990 = v144
+									n56 += 77
+									s4 = v992
+									IsA = task.spawn
+									continue
+								end
+								if n56 == 138 then
+									local v1000
+									v1000, v992 = wait4(n57, v994)
+									n56 = v1000 == nil and 259 - n56 or 195 - n56
+									continue
+								end
+								if n56 == 232 then
+									IsA(v990, s4)
+									continue
+								end
+								return
+							end
+				v990 = v992
+				n56 = 330 - n56
+				IsA = v141
+			end
+		end
+	end)
+	LocalPlayer.Character.ChildAdded:Connect(function(child)
+		local IsA = child.IsA
+		n5 = 167
+		local v1003 = IsA(child, "Tool")
+		n5 = v1003 and 211 or 2672 / n5
+		if (v1003) then
+			local v1004 = 3798 / n5
+			local v1005 = v52
+			n5 = v1004
+			local GunModsAutoApply = v1005().GunModsAutoApply
+			n5 = 16
+			if GunModsAutoApply then
+				local _task = task
+				n5 = 231
+				_task.wait(0.2)
+				local v1008 = v144
+				n5 = 94
+				v1008(child)
+				return
+			end
+			n5 = 94
+			return
+		end
+		n5 = v1003 and 30 or 1504 / n5
+		if (v1003) then
+			local v1009 = n5 + 201
+			local _task = task
+			n5 = v1009
+			_task.wait(0.2)
+			v144(child)
+			return
+		end
+	end)
+	v138:Slider({
+		Title = "Fire Rate",
+		Step = 10,
+		Value = {
+			Min = 100,
+			Max = 3000,
+			Default = 1000
+		},
+		Callback = function(p63)
+			local v1012 = v52
+			n5 = 55
+			v1012().FireRateValue = p63
+		end
+	})
+	v138:Slider({
+		Title = "Accuracy",
+		Step = 0.01,
+		Value = {
+			Min = 0,
+			Max = 1,
+			Default = 1
+		},
+		Callback = function(p64)
+			local v1014 = v52
+			n5 = 158
+			v1014().AccuracyValue = p64
+		end
+	})
+	v138:Slider({
+		Title = "Recoil",
+		Step = 0.1,
+		Value = {
+			Min = 0,
+			Max = 10,
+			Default = 0
+		},
+		Callback = function(p65)
+			local v1016 = v52
+			n5 = 27
+			v1016().RecoilValue = p65
+		end
+	})
+	v138:Slider({
+		Title = "Reload Time",
+		Step = 0.1,
+		Value = {
+			Min = 0.1,
+			Max = 10,
+			Default = 0.1
+		},
+		Callback = function(p66)
+			local v1018 = v52
+			n5 = 15
+			v1018().ReloadValue = p66
+		end
+	})
+	v138:Toggle({
+		Title = "Automatic",
+		Icon = "check",
+		Type = "Checkbox",
+		Value = false,
+		Callback = function(p67)
+			v52().automatic = p67
+			v52().GunModsAutoApply = p67
+			if p67 then
+				if u44 then
+					u44:Notify({
+						Title = "✅ Auto Modify",
+						Duration = 2
+					})
+					return
+				end
+				return
+			end
+			
+		end
+	})
+	v138:Section({
+		Title = "COMBAT"
+	})
+	local gunAttributeBackup = {}
+	local function v146(p68, p69)
+		if not p68 then
+			return
+		end
+		local attributeNames = {}
+		for attributeName in pairs(p68:GetAttributes()) do
+			table.insert(attributeNames, attributeName)
+		end
+		table.sort(attributeNames)
+		if #attributeNames < 7 then
+			return
+		end
+		local powerAttribute = attributeNames[7]
+		local speedAttribute = attributeNames[6]
+		if p69 then
+			if gunAttributeBackup[speedAttribute] == nil then
+				gunAttributeBackup[speedAttribute] = p68:GetAttribute(speedAttribute)
+			end
+			if gunAttributeBackup[powerAttribute] == nil then
+				gunAttributeBackup[powerAttribute] = p68:GetAttribute(powerAttribute)
+			end
+			p68:SetAttribute(speedAttribute, 360)
+			p68:SetAttribute(powerAttribute, 20)
+			return
+		end
+		if gunAttributeBackup[speedAttribute] ~= nil then
+			p68:SetAttribute(speedAttribute, gunAttributeBackup[speedAttribute])
+		end
+		if gunAttributeBackup[powerAttribute] ~= nil then
+			p68:SetAttribute(powerAttribute, gunAttributeBackup[powerAttribute])
+		end
+	end
+	local meleeToolNames = {}
+	local v147 = nil
+	for i, child in ipairs(melee:GetChildren()) do
+		v147 = i
+		table.insert(meleeToolNames, child.Name)
+	end
+	if v147 ~= nil then
+		n5 = 150
+	end
+	local function v150(p70)
+		if not p70:IsA("Tool") then
+			return false
+		end
+		local v1044 = p70.Name == "Fists" and 132 or 196
+		if p70.Name == "Fists" then
+			return true
+		end
+		local meleeToolNamesSnapshot = meleeToolNames
+		local v1046 = 45080 / v1044
+		local v1047, v1048, v1049 = ipairs(meleeToolNamesSnapshot)
+		local v1050, v1051, v1052 = u4(v1047, v1048, v1049)
+		local v1053, v1054 = v1050(v1051, v1052)
+		local v1055 = v1053 == nil and 442 - v1046 or 11
+		if v1055 == 212 then
+			return false
+		end
+		repeat
+			v1055 = v1054 == p70.Name and 73 - v1055 or 2277 / v1055
+			if v1055 ~= 207 then
+				break
+			end
+			v1053, v1054 = v1050(v1051, v1053)
+			v1055 = v1053 == nil and 212 or 218 - v1055
+		until v1055 ~= 11
+		if v1055 == 62 then
+			return true
+		end
+		return false
+	end
+	local function v151()
+		local v1057 = LocalPlayer
+		local Character = LocalPlayer.Character
+		local Backpack = v1057:FindFirstChild("Backpack")
+		if not Character or not Backpack then
+			return
+		end
+		local GetChildren = Character.GetChildren
+		local t33 = {}
+		for _, v in ipairs(GetChildren(Character)) do
+			if v150(v) then
+				table.insert(t33, v)
+			end
+		end
+		local GetChildren2 = Backpack.GetChildren
+		for _, v in ipairs(GetChildren2(Backpack)) do
+			if v150(v) then
+				table.insert(t33, v)
+			end
+		end
+		for _, v in ipairs(t33) do
+			v146(v, u74)
+		end
+	end
+	RunService.Heartbeat:Connect(function()
+		if u74 then
+			local v1069 = v151
+			n5 = 57
+			v1069()
+			return
+		end
+	end)
+	local CharacterAdded8 = LocalPlayer.CharacterAdded
+	CharacterAdded8:Connect(function()
+		local _task = task
+		n5 = 142
+		_task.wait(1)
+		n5 = u74 and 228 or n5 + -48
+		if u74 then
+			local v1071 = n5 + -7
+			local v1072 = v151
+			n5 = v1071
+			v1072()
+			return
+		end
+	end)
+	v46:Register("Fists Modifier", v138:Toggle({
+		Title = "Melee Aura",
+		Desc = "WideFists",
+		Default = false,
+		Callback = function(p71)
+			local v1074 = v151
+			u74 = p71
+			v1074()
+		end
+	}))
+	v46:Register("AutoAttack_Enabled", v138:Toggle({
+		Title = "Auto Attack",
+		Default = false,
+		Callback = function(_)
+		end
+	}))
+	local v153 = u45:Tab({
+		Title = "ESP:",
+		Icon = "eye"
+	})
+	v153:Section({
+		Title = "Visual:"
+	})
+	local t34 = {
+		Title = "Inventory Viewer",
+		Default = false
+	}
+	local _kb = kb
+	function t34.Callback(p73)
+		u73 = p73
+		if p73 then
+			for _, player in ipairs(Players:GetPlayers()) do
+				if player ~= LocalPlayer and player.Character then
+					_kb(player)
+				end
+			end
+			connection2 = RunService.Heartbeat:Connect(function()
+				for _, player in ipairs(Players:GetPlayers()) do
+					if player ~= LocalPlayer and player.Character then
+						_kb(player)
+					end
+				end
+			end)
+			if u44 then
+				local t35 = {}
+				local v1080 = u44
+				t35.Title = "✅ ESP Items Enabled"
+				t35.Duration = 3
+				v1080:Notify(t35)
+				return
+			end
+		else
+			if connection2 then
+				connection2:Disconnect()
+				connection2 = nil
+			end
+			local v1081 = u72
+			for _, v in pairs(v1081) do
+				v:Destroy()
+			end
+			u72 = {}
+			if u44 then
+				u44:Notify({
+					Title = "❌ ESP Items Disabled",
+					Duration = 3
+				})
+			end
+		end
+	end
+	v46:Register("ItemsESP", v153:Toggle(t34))
+	v46:Register("NameESP", v153:Toggle({
+		Title = "Name",
+		Default = false,
+		Callback = function(_)
+		end
+	}))
+	v46:Register("HealthESP", v153:Toggle({
+		Title = "Health",
+		Default = false,
+		Callback = function(_)
+		end
+	}))
+	v46:Register("DistanceESP", v153:Toggle({
+		Title = "Distance",
+		Default = false,
+		Callback = function(_)
+		end
+	}))
+	v46:Register("HighlightESP", v153:Toggle({
+		Title = "Highlight",
+		Default = false,
+		Callback = function(p77)
+			local _pairs = pairs
+			local _game = game
+			highlightEnabled = p77
+			local v1090, v1091, v1092 = _pairs(_game.Players:GetPlayers())
+			local v1093, v1094, v1095 = u4(v1090, v1091, v1092)
+			local v1096, v1097 = v1093(v1094, v1095)
+			if v1096 == nil or 66 then
+				return
+			end
+			repeat
+				updateHighlight(v1097)
+				v1096, v1097 = v1093(v1094, v1096)
+			until (v1096 == nil and 50 or 66) ~= 66
+		end
+	}))
+	function updateHighlight(p78)
+		local v1100 = p78 == game.Players.LocalPlayer and 145 or 55
+		if p78 == game.Players.LocalPlayer then
+			return
+		end
+		if (not p78.Character and v1100 + 48 or 13420 / v1100) == 103 then
+			return
+		end
+		if not p78.Character:FindFirstChild("HumanoidRootPart") then
+			return
+		end
+		if not playerHighlights[p78] then
+		end
+		if playerHighlights[p78] then
+			playerHighlights[p78]:Destroy()
+			playerHighlights[p78] = nil
+			if highlightEnabled then
+				local Highlight = Instance.new("Highlight")
+				Highlight.Name = "PlayerHighlight"
+				Highlight.Adornee = p78.Character
+				Highlight.FillColor = Color3.fromRGB(0, 170, 255)
+				Highlight.OutlineColor = Color3.fromRGB(0, 170, 255)
+				Highlight.Parent = workspace
+				playerHighlights[p78] = Highlight
+				return
+			end
+			return
+		end
+		if highlightEnabled then
+			local Highlight = Instance.new("Highlight")
+			Highlight.Name = "PlayerHighlight"
+			Highlight.Adornee = p78.Character
+			Highlight.FillColor = Color3.fromRGB(0, 170, 255)
+			Highlight.OutlineColor = Color3.fromRGB(0, 170, 255)
+			Highlight.Parent = workspace
+			playerHighlights[p78] = Highlight
+			return
+		end
+	end
+	local PlayerAdded3 = game.Players.PlayerAdded
+	PlayerAdded3:Connect(function(p79)
+		local v1105 = p79
+		local CharacterAdded9 = v1105.CharacterAdded
+		local Connect = CharacterAdded9.Connect
+		n5 = 44
+		local u1108 = Connect
+		u1108(CharacterAdded9, function()
+			local _task = task
+			n5 = 144
+			u1108 = _task
+			local wait5 = u1108.wait
+			u1108 = 0.1
+			p79 = wait5
+			p79(u1108)
+			local v1941 = v1105
+			local v1942 = 260 - n5
+			local _updateHighlight = updateHighlight
+			u1108 = v1941
+			n5 = v1942
+			p79 = _updateHighlight
+			p79(u1108)
+		end)
+	end)
+	game.Players.PlayerRemoving:Connect(function(player)
+		if not playerHighlights[player] then
+		end
+		if playerHighlights[player] then
+			playerHighlights[player]:Destroy()
+			playerHighlights[player] = nil
+			return
+		end
+	end)
+	local v157 = nil
+	for k, player in pairs(game.Players:GetPlayers()) do
+		v157 = k
+		if player ~= game.Players.LocalPlayer then
+			player.CharacterAdded:Connect(function()
+				local _task = task
+				n5 = 31
+				_task.wait(0.1)
+				local _updateHighlight = updateHighlight
+				local v1112 = player
+				n5 = 150
+				_updateHighlight(v1112)
+			end)
+			updateHighlight(player)
+		end
+	end
+	if v157 ~= nil then
+		n5 = 73
+	end
+	local v160 = u45:Tab({
+		Title = "CHARACTER:",
+		Icon = "user"
+	})
+	v160:Section({
+		Title = "CHARACTER:"
+	})
+	v46:Register("WalkSpeed", v160:Toggle({
+		Title = "Walk Speed",
+		Default = false,
+		Callback = function(_)
+		end
+	}))
+	v46:Register("SpeedMultiplier", v160:Slider({
+		Title = "Speed Multiplier",
+		Step = 0.5,
+		Value = {
+			Min = 1,
+			Max = 5,
+			Default = 2
+		},
+		Callback = function(_)
+		end
+	}))
+	local t36 = {
+		Title = "Jump Power",
+		Default = false,
+		Callback = function(p82)
+			if not p82 then
+				flying = false
+				return
+			end
+		end
+	}
+	v46:Register("JumpPower", v160:Toggle(t36))
+	function t36.send(...)
+		local u1116 = nil
+		local n59 = 55
+		u5({}, 1, ...)
+		local v1118 = u76
+		local u1119 = u76
+		local event = v1118.event
+		local n60 = 1
+		u1119.event = event + n60
+		local _pcall = pcall
+		local v1123 = Remotes
+		local v1124 = u1119
+		local function u1125()
+			local v1944 = v1123
+			n59 = 232
+			u1119 = v1944
+			local Send3 = u1119.Send
+			local v1946 = u76
+			u1116 = Send3
+			event = v1946
+			local v1947 = v1124
+			local event2 = event.event
+			local _unpack = unpack
+			n60 = v1947
+			u1125 = event2
+			event = _unpack
+			local v1950 = u3(event(n60))
+			n59 = 12
+			event = v1950
+			u1116:FireServer(u1125, u2(event))
+		end
+		u1119 = _pcall
+		u1119(u1125)
+	end
+	v46:Register("AutoSprint", v160:Toggle({
+		Title = "Infinite Stamina",
+		Default = false,
+		Callback = function(p83)
+			local u1128 = nil
+			u71 = p83
+			local u1129 = (u71 and 221 or 55) + -24
+			local _pcall = pcall
+			local v1131, v1132 = _pcall(function()
+				local v1951 = ReplicatedStorage
+				local _require = require
+				u1128 = v1951
+				p83 = _require
+				_pcall = u1128.Modules.Game
+				local Sprint = _pcall.Sprint
+				u1129 = 80
+				_pcall = Sprint
+				return p83(_pcall)
+			end)
+			_pcall = v1131
+			local u1133 = v1132
+			u1128 = _pcall
+			if u1128 then
+				u1129 = 252
+				u1128 = u1133
+				if u1128 then
+					local _getupvalue = getupvalue
+					u1129 = 227
+					u1128 = u1133.consume_stamina
+					local sprint_bar = _getupvalue(u1128, 2).sprint_bar
+					if sprint_bar then
+						local update = sprint_bar.update
+						function sprint_bar.update(...)
+							p83 = update
+							u1129 = 208
+							function _pcall()
+								return 1
+							end
+							return p83(_pcall)
+						end
+						v52().OriginalSprintUpdate = update
+						u1129 = 136
+						local v1137 = v52()
+						u1129 += -110
+						v1137.AutoSprintLoop = task.spawn(function()
+							local u1954 = nil
+							local u1955 = nil
+							local n61 = 180
+							while task.wait() do
+								u1954 = u71
+								if not u1954 then
+									break
+								end
+								local v1957 = t36
+								function u1955()
+									u1955 = v1957
+									local send = u1955.send
+									n61 = 216
+									u1954 = send
+									u1955 = "set_sprinting_1"
+									u1133 = true
+									u1954(u1955, u1133)
+									u1955 = task
+									local wait6 = u1955.wait
+									local v2267 = 335 - n61
+									u1954 = wait6
+									n61 = v2267
+									u1955 = 0.5
+									u1954(u1955)
+									local v2268 = v1957
+									n61 = 95
+									u1955 = v2268
+									u1954 = u1955.send
+									u1955 = "set_sprinting_1"
+									u1133 = false
+									u1954(u1955, u1133)
+								end
+								u1954 = pcall
+								n61 = 138
+								u1954(u1955)
+								u1955 = task
+								u1954 = u1955.wait
+								u1955 = 0.1
+								n61 = 180
+								u1954(u1955)
+							end
+							local v1958 = 281 - n61
+							local _pcall4 = pcall
+							local v1960 = t36
+							function u1955()
+								u1955 = v1960
+								local send = u1955.send
+								u1955 = "set_sprinting_1"
+								n61 = 43
+								u1954 = send
+								u1133 = false
+								u1954(u1955, u1133)
+							end
+							n61 = v1958
+							u1954 = _pcall4
+							u1954(u1955)
+						end)
+						if u44 then
+							local v1138 = u44
+							local t37 = {
+								Title = "✅ INF STAMINA"
+							}
+							u1129 = 10
+							t37.Duration = 3
+							v1138:Notify(t37)
+							u1129 = 196
+							return
+						end
+						u1129 = 196
+						return
+					end
+					u1129 = 30
+					local _AutoSprintToggle = AutoSprintToggle
+					u71 = false
+					local Set = _AutoSprintToggle.Set
+					u1129 = 196
+					Set(_AutoSprintToggle, false)
+					return
+				end
+				u1128 = false
+				local _AutoSprintToggle = AutoSprintToggle
+				u71 = u1128
+				u1128 = _AutoSprintToggle
+				u1129 = 85
+				local v1143 = u1128
+				u1128 = u1128.Set
+				u1129 = 196
+				u1128(v1143, false)
+				return
+			end
+			u1129 = 252
+			if u1128 then
+				local _getupvalue = getupvalue
+				u1129 = 227
+				u1128 = u1133.consume_stamina
+				local sprint_bar = _getupvalue(u1128, 2).sprint_bar
+				if sprint_bar then
+					local update = sprint_bar.update
+					function sprint_bar.update(...)
+						p83 = update
+						u1129 = 208
+						function _pcall()
+							return 1
+						end
+						return p83(_pcall)
+					end
+					v52().OriginalSprintUpdate = update
+					u1129 = 136
+					local v1147 = v52()
+					u1129 += -110
+					v1147.AutoSprintLoop = task.spawn(function()
+						local u1961 = nil
+						local u1962 = nil
+						local n62 = 180
+						while task.wait() do
+							u1961 = u71
+							if not u1961 then
+								break
+							end
+							local v1964 = t36
+							function u1962()
+								u1962 = v1964
+								local send = u1962.send
+								n62 = 216
+								u1961 = send
+								u1962 = "set_sprinting_1"
+								u1133 = true
+								u1961(u1962, u1133)
+								u1962 = task
+								local wait7 = u1962.wait
+								local v2272 = 335 - n62
+								u1961 = wait7
+								n62 = v2272
+								u1962 = 0.5
+								u1961(u1962)
+								local v2273 = v1964
+								n62 = 95
+								u1962 = v2273
+								u1961 = u1962.send
+								u1962 = "set_sprinting_1"
+								u1133 = false
+								u1961(u1962, u1133)
+							end
+							u1961 = pcall
+							n62 = 138
+							u1961(u1962)
+							u1962 = task
+							u1961 = u1962.wait
+							u1962 = 0.1
+							n62 = 180
+							u1961(u1962)
+						end
+						local v1965 = 281 - n62
+						local _pcall5 = pcall
+						local v1967 = t36
+						function u1962()
+							u1962 = v1967
+							local send = u1962.send
+							u1962 = "set_sprinting_1"
+							n62 = 43
+							u1961 = send
+							u1133 = false
+							u1961(u1962, u1133)
+						end
+						n62 = v1965
+						u1961 = _pcall5
+						u1961(u1962)
+					end)
+					if u44 then
+						local v1148 = u44
+						local t38 = {
+							Title = "✅ INF STAMINA"
+						}
+						u1129 = 10
+						t38.Duration = 3
+						v1148:Notify(t38)
+						u1129 = 196
+						return
+					end
+					u1129 = 196
+					return
+				end
+				u1129 = 30
+				local _AutoSprintToggle = AutoSprintToggle
+				u71 = false
+				local Set = _AutoSprintToggle.Set
+				u1129 = 196
+				Set(_AutoSprintToggle, false)
+				return
+			end
+			u1128 = false
+			local _AutoSprintToggle = AutoSprintToggle
+			u71 = u1128
+			u1128 = _AutoSprintToggle
+			u1129 = 85
+			local v1153 = u1128
+			u1128 = u1128.Set
+			u1129 = 196
+			u1128(v1153, false)
+		end
+	}))
+	local t39 = {
+		Title = "Anti Lock",
+		Default = false,
+		Callback = function(p84)
+			v52().Sky = p84
+			if p84 then
+				v52().SkyAmount = 1500
+				return
+			end
+		end
+	}
+	v46:Register("AntiLock", v160:Toggle(t39))
+	v46:Register("AntiKill", v160:Toggle({
+		Title = "Anti Kill",
+		Default = false,
+		Callback = function(p85)
+			enabled = p85
+			if p85 then
+				if u44 then
+					local t40 = {}
+					local v1158 = u44
+					t40.Title = " Anti Kill Enabled"
+					t40.Duration = 3
+					v1158:Notify(t40)
+					return
+				end
+				return
+			end
+			if u44 then
+				local t41 = {}
+				local v1160 = u44
+				t41.Title = "❌ Anti Kill Disabled"
+				t41.Duration = 3
+				v1160:Notify(t41)
+				return
+			end
+		end
+	}))
+	pcall(function()
+		local v1161 = v160
+		if v160 then
+			if typeof(v160.Divider) == "function" then
+				v160:Divider()
+				return
+			end
+			return
+		end
+		if ((313 - ((v1161 and 140) or 154)) == 251) then
+			v160:Divider()
+			return
+		end
+	end)
+	pcall(function()
+		if v160 then
+			if typeof(v160.Section) == "function" then
+				local t42 = {}
+				local v1166 = v160
+				t42.Title = "Att:"
+				v1166:Section(t42)
+				return
+			end
+			return
+		end
+		
+	end)
+	v46:Register("PickupItems", v160:Toggle({
+		Title = "Pickup items",
+		Default = false,
+		Callback = function(p86)
+			t6[2][t6[1]] = p86
+		end
+	}))
+	v46:Register("AntiRagdoll", v160:Toggle({
+		Title = "Anti Ragdoll",
+		Default = false,
+		Callback = function(p87)
+			if not p87 then
+				return
+			end
+			pcall(function()
+				local ReplicatedStorage3 = game:GetService("ReplicatedStorage")
+				local _ = game:GetService("Players").LocalPlayer
+				local v1970 = nil
+				local _getgc = nil
+				local v1972 = nil
+				local _ipairs = nil
+				local v1974 = nil
+				local n63 = 188
+				local g1980 = nil
+				while task.wait() do
+					if n63 == 188 then
+						_getgc = getgc
+						_ipairs = ipairs
+						n63 = _getgc and 93 or 214
+						continue
+					elseif n63 == 93 then
+						v1974 = true
+						n63 = 214
+						_getgc = getgc(v1974)
+						continue
+					elseif n63 == 214 then
+						n63 = _getgc and 288 - n63 or 62
+						continue
+					elseif n63 == 74 then
+						local v1976, v1977, v1978 = _ipairs(_getgc)
+						_ipairs, _getgc, v1972 = u4(v1976, v1977, v1978)
+						local v1979
+						v1979, v1974 = _ipairs(_getgc, v1972)
+						n63 = v1979 == nil and 248 or 73
+						continue
+					elseif n63 == 62 then
+						n63 = 74
+						_getgc = {}
+						continue
+					else
+						if n63 == 248 then
+												break
+											end
+						if n63 == 73 then
+												n63 = typeof(v1974) == "table" and 170 or 165
+												continue
+											end
+						if n63 ~= 170 then
+												if n63 == 165 then
+													n63 = v1970 and 314 - n63 or n63 + -38
+													continue
+												end
+												if n63 == 80 then
+													v1974 = nil
+													g1980 = true
+												end
+												if not g1980 then
+													if n63 == 149 then
+														local v1981 = 247 - n63
+														local _rawget = rawget
+														n63 = 12446 / v1981
+														v1970 = _rawget(v1974, "func")
+														continue
+													end
+													if n63 == 127 then
+														n63 = v1970 and n63 + 16 or 78
+														continue
+													end
+													if n63 == 83.53020134228188 then
+														v1974 = nil
+														g1980 = true
+													end
+													do
+														if n63 == 143 then
+															g1980 = true
+														end
+														do
+															if n63 == 78 then
+																local v1983
+																v1983, v1974 = _ipairs(_getgc, v1972)
+																n63 = v1983 == nil and 248 or n63 + -5
+																continue
+															end
+															v1974 = nil
+															g1980 = true
+														end
+													end
+												end
+											end
+						if g1980 then
+												break
+											end
+						if g1980 then
+												break
+											end
+						if g1980 then
+												break
+											end
+						if g1980 then
+												break
+											end
+						local _rawget = rawget
+						n63 = 250 - (255 - n63)
+						v1970 = _rawget(v1974, "event")
+					end
+				end
+				if not g1980 then
+					do
+						do
+							do
+								v1974 = nil
+							end
+						end
+					end
+				end
+				g1980 = false
+				local v1985 = v1974
+				if not v1985 then
+					return
+				end
+				local _task = task
+				function CapturedValue2(p88)
+					local v2276 = v1985
+					local v2277 = v1985
+					local event = v2276.event
+					if event then
+						v2277.event = event + 1
+						ReplicatedStorage3:WaitForChild("Remotes"):WaitForChild("Send"):FireServer(v1985.event, p88)
+						return
+					end
+					v2277.event = 1
+					ReplicatedStorage3:WaitForChild("Remotes"):WaitForChild("Send"):FireServer(v1985.event, p88)
+				end
+				local spawn5 = _task.spawn
+				local v1988 = p87
+				local _CapturedValue2 = CapturedValue2
+				spawn5(function()
+					local n64 = 33
+					while (v1988 and 42 or 4191 / n64) == 42 do
+						_CapturedValue2("end_ragdoll_early")
+						task.wait(0.3)
+						local v2280 = not v1988 and 127 or 202
+						if not v1988 then
+							return
+						end
+						local v2281 = _CapturedValue2
+						local v2282 = 19998 / v2280
+						v2281("clear_ragdoll")
+						n64 = v2282 + 22
+						task.wait(0.3)
+					end
+				end)
+			end)
+		end
+	}))
+	v46:Register("HideName", v160:Toggle({
+		Title = "Hide Name",
+		Default = false,
+		Callback = function(p89)
+			local _pcall = pcall
+			local v1173 = Players
+			n5 = 189
+			_pcall(function()
+				local LocalPlayer2 = v1173.LocalPlayer
+				local Character = LocalPlayer2.Character
+				if Character then
+					local CharacterBillboardGui = Character:WaitForChild("HumanoidRootPart"):FindFirstChild("CharacterBillboardGui")
+					if CharacterBillboardGui then
+						local PlayerName = CharacterBillboardGui:FindFirstChild("PlayerName")
+						if PlayerName then
+							if PlayerName:IsA("TextLabel") then
+								PlayerName.Visible = not p89
+								return
+							end
+							return
+						end
+						if PlayerName then
+							PlayerName.Visible = not p89
+							return
+						end
+						return
+					end
+					return
+				end
+				local CharacterAdded10 = LocalPlayer2.CharacterAdded
+				local v1998 = CharacterAdded10:Wait()
+				local HumanoidRootPart14 = v1998:WaitForChild("HumanoidRootPart")
+				local CharacterBillboardGui = HumanoidRootPart14:FindFirstChild("CharacterBillboardGui")
+				if CharacterBillboardGui then
+					local PlayerName = CharacterBillboardGui:FindFirstChild("PlayerName")
+					if PlayerName then
+						if PlayerName:IsA("TextLabel") then
+							PlayerName.Visible = not p89
+							return
+						end
+						return
+					end
+					if PlayerName then
+						PlayerName.Visible = not p89
+						return
+					end
+					return
+				end
+			end)
+		end
+	}))
+	v46:Register("AutoRespawn", v160:Toggle({
+		Title = "Auto Respawn",
+		Default = false,
+		Callback = function(p90)
+			if not p90 then
+				return
+			end
+			pcall(function()
+				local ReplicatedStorage4 = game:GetService("ReplicatedStorage")
+				local LocalPlayer3 = game:GetService("Players").LocalPlayer
+				local _ipairs = ipairs
+				local _getgc = getgc
+				local g2009 = nil
+				local v2025 = nil
+				local v2008 = nil
+				if getgc then
+					getgc(true)
+					v2008 = nil
+					g2009 = true
+				end
+				repeat
+					repeat
+						repeat
+							if not g2009 and (not g2009 and (not g2009 and (not g2009 and _getgc))) then
+								local v2010, v2011, v2012 = _ipairs(_getgc)
+								local v2013, v2014, v2015 = u4(v2010, v2011, v2012)
+								local v2016, v2017 = v2013(v2014, v2015)
+								if v2016 == nil then
+									v2008 = nil
+									g2009 = true
+								end
+								if not g2009 then
+									if (typeof(v2017) ~= "table" and 30 or 248) == 38.802721088435376 then
+										v2008 = nil
+										g2009 = true
+									end
+								end
+							else
+								if not g2009 then
+									do
+										do
+											do
+												local v2018, v2019, v2020 = _ipairs({})
+												local v2021, v2022, v2023 = u4(v2018, v2019, v2020)
+												local v2024
+												v2024, v2025 = v2021(v2022, v2023)
+												if v2024 == nil then
+													v2008 = nil
+													g2009 = true
+												end
+											end
+										end
+									end
+								end
+								if g2009 or (g2009 or (g2009 or (g2009 or (g2009 or (typeof(v2025) ~= "table" and 30 or 248) == 38.802721088435376)))) then
+									if not g2009 then
+										do
+											do
+												do
+													do
+														v2008 = nil
+													end
+												end
+											end
+										end
+									end
+									g2009 = false
+									local v2026 = v2008
+									if not v2026 or 226 then
+										return
+									end
+									local _task = task
+									function CapturedValue1(p91)
+										local v2284 = v2026
+										local v2285 = v2026
+										local event = v2284.event
+										if event then
+											v2285.event = event + 1
+											ReplicatedStorage4:WaitForChild("Remotes"):WaitForChild("Send"):FireServer(v2026.event, p91)
+											return
+										end
+										v2285.event = 1
+										ReplicatedStorage4:WaitForChild("Remotes"):WaitForChild("Send"):FireServer(v2026.event, p91)
+									end
+									local spawn6 = _task.spawn
+									local v2029 = p90
+									local _CapturedValue1 = CapturedValue1
+									spawn6(function()
+										while v2029 do
+											local Character = LocalPlayer3.Character
+											local v2288 = Character and Character:FindFirstChildOfClass("Humanoid")
+											if v2288 and v2288.Health <= 0 then
+												task.wait(6)
+												if v2029 then
+													_CapturedValue1("death_screen_request_respawn")
+												end
+											end
+											task.wait(0.5)
+										end
+									end)
+									return
+								end
+							end
+						until not g2009
+					until not g2009
+					v2008 = nil
+					g2009 = true
+				until not g2009
+			end)
+		end
+	}))
+	v160:Divider()
+	v160:Section({
+		Title = "PC HOLD (Z)"
+	})
+	v46:Register("SnapUnderMap", v160:Toggle({
+		Title = "Snap Under Map",
+		Default = false,
+		Callback = function(p92)
+			if p92 then
+				return
+			end
+			u56 = false
+			u60 = nil
+			u61 = nil
+		end
+	}))
+	v46:Register("SnapHeight", v160:Slider({
+		Title = "Snap:",
+		Step = 1,
+		Value = {
+			Min = 1,
+			Max = 50,
+			Default = 10
+		},
+		Callback = function(p93)
+			local v1177 = u56
+			n1 = p93
+			if u56 then
+				local v1178 = HumanoidRootPart
+				if v1178 then
+					if u61 then
+						local _Vector3 = Vector3
+						local v1181 = HumanoidRootPart
+						local new = _Vector3.new
+						local Position = v1181.Position
+						local v1184 = u61
+						local v1185 = new(Position.X, v1184 - n1, HumanoidRootPart.Position.Z)
+						HumanoidRootPart.CFrame = CFrame.new(v1185)
+						u60 = v1185.Y
+						return
+					end
+					return
+				end
+				if ((18924 / ((v1178 and 1) or 83)) == 149) then
+					local _Vector3 = Vector3
+					local v1187 = HumanoidRootPart
+					local new = _Vector3.new
+					local Position = v1187.Position
+					local v1190 = u61
+					local v1191 = new(Position.X, v1190 - n1, HumanoidRootPart.Position.Z)
+					HumanoidRootPart.CFrame = CFrame.new(v1191)
+					u60 = v1191.Y
+					return
+				end
+				return
+			end
+			if u56 then
+				if u61 then
+					local _Vector3 = Vector3
+					local v1194 = HumanoidRootPart
+					local new = _Vector3.new
+					local Position = v1194.Position
+					local v1197 = u61
+					local v1198 = new(Position.X, v1197 - n1, HumanoidRootPart.Position.Z)
+					HumanoidRootPart.CFrame = CFrame.new(v1198)
+					u60 = v1198.Y
+					return
+				end
+				return
+			end
+			if ((18924 / ((v1177 and 1) or 83)) == 149) then
+				local _Vector3 = Vector3
+				local v1200 = HumanoidRootPart
+				local new = _Vector3.new
+				local Position = v1200.Position
+				local v1203 = u61
+				local v1204 = new(Position.X, v1203 - n1, HumanoidRootPart.Position.Z)
+				HumanoidRootPart.CFrame = CFrame.new(v1204)
+				u60 = v1204.Y
+				return
+			end
+		end
+	}))
+	local v163 = u45:Tab({
+		Title = "PLAYER:",
+		Icon = "person-standing"
+	})
+	v163:Section({
+		Title = "PLAYER:"
+	})
+	local Part = Instance.new("Part", Instance.new("Folder", Workspace))
+	Instance.new("Attachment", Part)
+	Part.Anchored = true
+	Part.CanCollide = false
+	Part.Transparency = 1
+	v46:Register("AutoFinnish", v163:Toggle({
+		Title = "Auto Finnish",
+		Default = false,
+		Callback = function(p94)
+			if p94 then
+				ob()
+				if u44 then
+					u44:Notify({
+						Title = "✅ Auto Finish Enabled",
+						Description = "✅ Auto Enabled",
+						Duration = 3
+					})
+					return
+				end
+				return
+			end
+			if ((u44 and true) or 128) then
+				local t44 = {}
+				local v1208 = u44
+				t44.Title = "❌ Auto Disabled"
+				t44.Description = "❌ Auto Disabled"
+				t44.Duration = 3
+				v1208:Notify(t44)
+				return
+			end
+		end
+	}))
+	v163:Divider()
+	local v165 = u45:Tab({
+		Title = "BUY:",
+		Icon = "landmark"
+	})
+	v165:Section({
+		Title = "BUY:"
+	})
+	local function v166(p95)
+		if p95 then
+			qb()
+			return
+		end
+	end
+	local s5 = "Skip Crate Spin"
+	local s6 = "ข้ามการหมุนกล่องอัตโนมัติ"
+	local s7 = "SkipCrate"
+	pcall(function()
+		local v1210 = s5
+		local t45 = {}
+		local v1212 = v165
+		t45.Title = v1210
+		t45.Desc = s6
+		t45.Icon = "check"
+		t45.Type = "Checkbox"
+		t45.Default = false
+		function t45.Callback(p96)
+			u67 = p96
+			if v166 then
+				v166(p96)
+				return
+			end
+		end
+		local v1213 = v1212:Toggle(t45)
+		v46:Register(s7, v1213)
+		v46:Register(s7 .. "Backup", v1213)
+	end)
+	local v170 = u45:Tab({
+		Title = "MISC:",
+		Icon = "warehouse"
+	})
+	local t46 = {
+		[1] = 3,
+		[3] = v170.PlaceId
+	}
+	t46[2] = t46
+	v170:Input({
+		Title = "Server Hop by ID",
+		Value = "",
+		InputIcon = "send",
+		Type = "Input",
+		Placeholder = "id sever here!",
+		Callback = function(p97)
+			local n65 = nil
+			if not p97 or p97 == "" then
+				return
+			end
+			local _string = string
+			local t47 = {}
+			local v1219 = p97
+			local v1220, v1221, v1222 = _string.gmatch(v1219, "[%w%-]+")
+			local v1223, v1224, v1225 = u4(v1220, v1221, v1222)
+			local v1226 = v1223(v1224, v1225)
+			local v1227 = v1226
+			if v1227 ~= nil then
+				repeat
+					table.insert(t47, v1226)
+					v1227 = v1223(v1224, v1227)
+				until v1227 == nil
+				n65 = 180
+			end
+			if #t47 == 0 then
+				return
+			end
+			local v1228, v1229, v1230 = ipairs(t47)
+			local v1231, v1232, v1233 = u4(v1228, v1229, v1230)
+			local u1234 = v1231
+			local u1235 = v1232
+			local v1236, v1237 = u1234(u1235, v1233)
+			local u1238 = v1236
+			if u1238 ~= nil then
+				repeat
+					local v1239 = v1237
+					print("กำลังวาร์ปไปเซิร์ฟ:", v1239)
+					task.wait(0.5)
+					local v1240 = t46
+					local v1241 = LocalPlayer
+					pcall(function()
+						p97 = game
+						u1234 = "TeleportService"
+						p97 = p97:GetService(u1234)
+						local v2033 = v1239
+						local TeleportToPlaceInstance = p97.TeleportToPlaceInstance
+						local v2035 = v1241
+						local v2036 = p97
+						local v2037 = v1240[2][v1240[1]]
+						u1235 = v2033
+						p97 = TeleportToPlaceInstance
+						u1238 = v2035
+						t47 = v2036
+						n65 = 217
+						u1234 = v2037
+						p97(t47, u1234, u1235, u1238)
+					end)
+					u1238, v1237 = u1234(u1235, u1238)
+				until u1238 == nil
+			end
+		end
+	})
+	v170:Button({
+		Title = "Server Rejoin",
+		Desc = "Come back old sever",
+		Callback = function()
+			local TeleportService = game:GetService("TeleportService")
+			local _game = game
+			local PlaceId = _game.PlaceId
+			local JobId = _game.JobId
+			n5 = 181
+			TeleportService:TeleportToPlaceInstance(PlaceId, JobId, _game.Players.LocalPlayer)
+		end
+	})
+	game:GetService("HttpService")
+	local _ = game.PlaceId
+	v170:Button({
+		Title = "Server Hop",
+		Desc = "Hop to a new server (sometime don't work)",
+		Locked = false,
+		Callback = function()
+			local n68 = nil
+			local s8 = nil
+			local n67 = nil
+			local n66 = 104715542330896
+			local HttpService = game:GetService("HttpService")
+			local _game = game
+			local u1253 = HttpService
+			local TeleportService = _game:GetService("TeleportService")
+			local _pcall = pcall
+			local v1256 = u1253
+			local function u1257()
+				local v2038 = v1256
+				local _game2 = game
+				n67 = 104715542330896
+				u1257 = "https://games.roblox.com/v1/games/"
+				n66 = v2038
+				n68 = 190
+				TeleportService = _game2
+				s8 = "/servers/Public?sortOrder=Desc&limit=100"
+				local v2040 = u1257 .. n67 .. s8
+				local HttpGet = TeleportService.HttpGet
+				local v2042 = TeleportService
+				u1257 = v2040
+				TeleportService = HttpGet
+				HttpService = v2042
+				local v2043 = u3(TeleportService(HttpService, u1257))
+				n68 = 57
+				TeleportService = v2043
+				local v2044 = n66
+				local JSONDecode = n66.JSONDecode
+				u1253 = v2044
+				n66 = JSONDecode
+				return n66(u1253, u2(TeleportService))
+			end
+			HttpService = _pcall
+			local v1258, v1259 = HttpService(u1257)
+			HttpService = v1258
+			u1257 = v1259
+			if not HttpService or not u1257.data then
+				local _warn = warn
+				n67 = "ไม่สามารถดึงข้อมูลเซิร์ฟเวอร์ได้เลยพี่"
+				_warn(n67)
+				return
+			end
+			n67 = {}
+			s8 = u1257.data
+			local _ipairs = ipairs
+			local v1262 = n67
+			n67 = _ipairs
+			local v1263, v1264, v1265 = n67(s8)
+			n67 = v1263
+			s8 = v1264
+			local v1266, v1267, v1268 = u4(n67, s8, v1265)
+			n67 = v1266
+			s8 = v1267
+			local v1269, v1270 = n67(s8, v1268)
+			if v1269 ~= nil then
+				repeat
+					if v1270.playing < v1270.maxPlayers and v1270.id ~= game.JobId then
+						table.insert(v1262, v1270)
+					end
+					v1269, v1270 = n67(s8, v1269)
+				until v1269 == nil
+				n68 = 64
+			end
+			s8 = 0
+			n67 = #v1262
+			if n67 == s8 then
+				s8 = "ไม่มีเซิร์ฟเวอร์ว่างเลยพี่ขณะนี้"
+				n67 = warn
+				n67(s8)
+				return
+			end
+			s8 = table
+			n67 = s8.sort
+			s8 = v1262
+			n67(s8, function(p98, p99)
+				return p98.playing > p99.playing
+			end)
+			local _game3 = game
+			n67 = v1262[1]
+			local t48 = {}
+			s8 = _game3.StarterGui
+			t48.Title = "Server Hop"
+			t48.Text = "กำลังย้ายไปเซิร์ฟเวอร์คนเยอะ..."
+			t48.Duration = 3
+			s8:SetCore("SendNotification", t48)
+			local _game4 = game
+			local id = n67.id
+			local Players2 = _game4.Players
+			local v1277 = TeleportService
+			local LocalPlayer4 = Players2.LocalPlayer
+			s8 = TeleportService.TeleportToPlaceInstance
+			s8(v1277, 104715542330896, id, LocalPlayer4)
+		end
+	})
+	v170:Divider()
+	v46:Register("ClaimAllQuest", v170:Button({
+		Title = "Claim All Quest",
+		Callback = function()
+			local _task = task
+			n5 = 95
+			_task.spawn(function()
+				local ok, result = pcall(function()
+					local Players3 = game:GetService("Players")
+					local ReplicatedStorage5 = game:GetService("ReplicatedStorage")
+					local LocalPlayer5 = Players3.LocalPlayer
+					local _getgc = getgc
+					local _ipairs = ipairs
+					local v2294 = _getgc and 151 or 176
+					local g2295 = nil
+					local g2306 = nil
+					local v2305 = nil
+					repeat
+						repeat
+							if g2295 or (g2295 or _getgc) then
+								if not g2295 then
+									do
+										local v2296 = getgc(true)
+										if v2296 then
+											local v2297, v2298, v2299 = _ipairs(v2296)
+											local v2300, v2301, v2302 = u4(v2297, v2298, v2299)
+											local v2303, v2304 = v2300(v2301, v2302)
+											if v2303 == nil then
+												v2305 = nil
+												g2306 = true
+											end
+											if not g2306 then
+												if (typeof(v2304) ~= "table" and 32 or 236) == 309.75 then
+													v2305 = nil
+													g2306 = true
+												end
+												do
+													g2295 = true
+												end
+											end
+										end
+										if not g2306 then
+											do
+												do
+													local v2307, v2308, v2309 = _ipairs({})
+													local v2310, v2311, v2312 = u4(v2307, v2308, v2309)
+													local v2313, v2314 = v2310(v2311, v2312)
+													if v2313 == nil then
+														v2305 = nil
+														g2306 = true
+													end
+													do
+														if (typeof(v2314) ~= "table" and 32 or 236) == 309.75 then
+															v2305 = nil
+															g2306 = true
+														end
+													end
+												end
+											end
+										end
+									end
+								end
+								if not g2306 then
+									do
+										do
+											do
+												g2295 = false
+												v2305 = nil
+												g2306 = true
+											end
+										end
+									end
+								end
+							end
+							if g2306 then
+								break
+							end
+							if g2306 then
+								break
+							end
+							if g2306 then
+								break
+							end
+							if g2306 then
+								break
+							end
+							if g2306 then
+								break
+							end
+							if (_getgc and 8976 / v2294 or v2294 + -161) == 51 then
+								local v2315, v2316, v2317 = _ipairs(_getgc)
+								local v2318, v2319, v2320 = u4(v2315, v2316, v2317)
+								local v2321, v2322 = v2318(v2319, v2320)
+								if v2321 == nil then
+									v2305 = nil
+									g2306 = true
+								end
+								if not g2306 then
+									if (typeof(v2322) ~= "table" and 32 or 236) ~= 309.75 then
+										g2295 = true
+									end
+									if not g2295 then
+										v2305 = nil
+									end
+								end
+							else
+								local v2323, v2324, v2325 = _ipairs({})
+								local v2326, v2327, v2328 = u4(v2323, v2324, v2325)
+								local v2329, v2330 = v2326(v2327, v2328)
+								if v2329 == nil then
+									v2305 = nil
+									g2306 = true
+								end
+								if not g2306 then
+									if (typeof(v2330) ~= "table" and 32 or 236) ~= 309.75 then
+										g2295 = true
+									end
+									if not g2295 then
+										v2305 = nil
+									end
+								end
+							end
+							if g2306 then
+								break
+							end
+							if g2306 then
+								break
+							end
+						until not g2295
+						if g2306 then
+							break
+						end
+						if g2306 then
+							break
+						end
+						if g2306 then
+							break
+						end
+						if g2306 then
+							break
+						end
+						if g2306 then
+							break
+						end
+						if g2306 then
+							break
+						end
+						if g2306 then
+							break
+						end
+					until not g2295
+					g2306 = false
+					local v2331 = v2305
+					if not v2331 then
+						return
+					end
+					local t50 = {
+						get = function(...)
+							local t49 = {}
+							u5(t49, 1, ...)
+							local v2357 = v2331
+							local v2358 = v2331
+							local func = v2357.func
+							if func then
+								v2358.func = func + 1
+								local Get = ReplicatedStorage5:WaitForChild("Remotes"):WaitForChild("Get")
+								local v2361 = v2331
+								local _table3 = table
+								local func5 = v2361.func
+								local unpack2 = _table3.unpack
+								local v2365 = u3(unpack2(t49))
+								return Get:InvokeServer(func5, u2(v2365))
+							end
+							v2358.func = 1
+							local Get = ReplicatedStorage5:WaitForChild("Remotes"):WaitForChild("Get")
+							local v2367 = v2331
+							local _table4 = table
+							local func6 = v2367.func
+							local unpack3 = _table4.unpack
+							local v2371 = u3(unpack3(t49))
+							return Get:InvokeServer(func6, u2(v2371))
+						end
+					}
+					local QuestsScrollingFrame = LocalPlayer5:WaitForChild("PlayerGui"):WaitForChild("Quests"):WaitForChild("QuestsHolder"):WaitForChild("QuestsScrollingFrame")
+					for _, child in ipairs(QuestsScrollingFrame:GetChildren()) do
+						if child:IsA("Frame") or child:IsA("TextButton") or child:IsA("ImageButton") then
+							local childName = child.Name
+							t50.get("claim_quest", childName)
+							task.wait(0.2)
+						end
+					end
+				end)
+				if ok then
+					print("Claim All Quests Completed")
+					return
+				end
+				warn(result)
+			end)
+		end
+	}))
+	local Load = v46.Load
+	local t51 = {
+		[1] = 3,
+		[3] = v46.Save
+	}
+	t51[2] = t51
+	local t52 = {
+		[1] = 3,
+		[3] = v46.Delete
+	}
+	t52[2] = t52
+	v170:Section({
+		Title = "Config Management"
+	})
+	v46:Register("SaveConfig", v170:Button({
+		Title = "Save Config",
+		Callback = function()
+			if t51[2][t51[1]] then
+				local v1280 = v46
+				t51[2][t51[1]](v1280)
+				return
+			end
+		end
+	}))
+	v46:Register("DeleteConfig", v170:Button({
+		Title = "Delete Config",
+		Callback = function()
+			if not t52[2][t52[1]] then
+			end
+			if t52[2][t52[1]] then
+				local v1281 = v46
+				t52[2][t52[1]](v1281)
+				return
+			end
+		end
+	}))
+	if Load then
+		Load(v46)
+	end
+	local t53 = {
+		[1] = 3,
+		[3] = Util.tween
+	}
+	t53[2] = t53
+	function Util.tween(p100, p101, p102)
+		if p100 then
+			local v1285 = p100:IsA("NumberValue")
+			if v1285 then
+				if p102 then
+					if p102.Value ~= nil then
+						p100.Value = p102.Value
+						return {
+							Cancel = function()
+							end
+						}
+					end
+					return t53[2][t53[1]](p100, p101, p102)
+				end
+				if p102 then
+					p100.Value = p102.Value
+					return {
+						Cancel = function()
+						end
+					}
+				end
+				return t53[2][t53[1]](p100, p101, p102)
+			end
+			if v1285 then
+				if p102.Value ~= nil then
+					p100.Value = p102.Value
+					return {
+						Cancel = function()
+						end
+					}
+				end
+				return t53[2][t53[1]](p100, p101, p102)
+			end
+			if v1285 then
+				p100.Value = p102.Value
+				return {
+					Cancel = function()
+					end
+				}
+			end
+			return t53[2][t53[1]](p100, p101, p102)
+		end
+		if p100 then
+			if p102 then
+				if p102.Value ~= nil then
+					p100.Value = p102.Value
+					return {
+						Cancel = function()
+						end
+					}
+				end
+				return t53[2][t53[1]](p100, p101, p102)
+			end
+			if p102 then
+				p100.Value = p102.Value
+				return {
+					Cancel = function()
+					end
+				}
+			end
+			return t53[2][t53[1]](p100, p101, p102)
+		end
+		
+		if 131 then
+			p100.Value = p102.Value
+			return {
+				Cancel = function()
+				end
+			}
+		end
+		return t53[2][t53[1]](p100, p101, p102)
+	end
+	local ok, result = pcall(function()
+		local v1288 = BuyPromptUI
+		n5 = 219
+		return v1288.get("SellPromptSellButton")
+	end)
+	if ok then
+		v18 = result
+	end
+	if v18 then
+		local HoldStroke = result:FindFirstChild("HoldStroke", true)
+		if HoldStroke then
+			HoldStroke.Enabled = false
+			local UIGradient = HoldStroke:FindFirstChildOfClass("UIGradient")
+			if UIGradient then
+				UIGradient.Enabled = false
+			end
+		end
+		local v181 = nil
+		for k, descendant in pairs(result:GetDescendants()) do
+			v181 = k
+			if descendant:IsA("NumberValue") then
+				descendant.Value = 1
+			end
+		end
+		if v181 ~= nil then
+			n5 = 42
+		end
+	end
+	task.wait(2)
+	print("Bypass")
+	local v184 = (function(p103, p104)
+		return function()
+			local v2050 = p103
+			local s9 = "Backpack"
+			local u2052 = v2050
+			local v2053 = v2050.FindFirstChildOfClass(u2052, s9)
+			local u2054 = v2053 and 86 or 30
+			if v2053 then
+				p104(v2053)
+				return
+			end
+			local ChildAdded = p103.ChildAdded
+			local function u2056(p105)
+				local IsA = p105.IsA
+				u2056 = "Backpack"
+				u2054 = 65
+				s9 = p105
+				u2052 = IsA
+				u2052 = u2052(s9, u2056)
+				u2054 = u2052 and 214 - u2054 or 11440 / u2054
+				if u2054 == 149 then
+					local v2339 = 189 - u2054
+					local v2340 = p104
+					s9 = p105
+					u2054 = v2339
+					u2052 = v2340
+					u2052(s9)
+					return
+				end
+			end
+			u2052 = ChildAdded
+			u2054 = 150
+			u2052:Connect(u2056)
+		end
+	end)(LocalPlayer, ((function(p106)
+		return function(p107)
+			if not p107 then
+				return
+			end
+			local GetChildren = p107.GetChildren
+			local v2059, v2060, v2061 = ipairs(GetChildren(p107))
+			local v2062, v2063, v2064 = u4(v2059, v2060, v2061)
+			local v2065, v2066 = v2062(v2063, v2064)
+			if v2065 == nil then
+				local v2067 = p106
+				p107.ChildAdded:Connect(v2067)
+				return
+			end
+			repeat
+				p106(v2066)
+				v2065, v2066 = v2062(v2063, v2065)
+			until v2065 == nil
+			local v2069 = p106
+			p107.ChildAdded:Connect(v2069)
+		end
+	end)(function(p108)
+		local u1294 = nil
+		local v1295 = p108
+		local u1296 = v1295
+		local v1297 = u1296 and 168 or 244
+		if u1296 then
+			local s10 = "Tool"
+			local IsA = v1295.IsA
+			local n69 = 244
+			local u1301 = IsA(v1295, s10)
+			if u1301 then
+				local function u1302()
+					p108 = v1295
+					u1302 = "Locked"
+					s10 = true
+					local SetAttribute = p108.SetAttribute
+					local v2071 = p108
+					n69 = 48
+					p108 = SetAttribute
+					u1301 = v2071
+					p108(u1301, u1302, s10)
+				end
+				n69 = 109
+				u1301 = pcall
+				n69 = 13843 / n69
+				u1301(u1302)
+				return
+			end
+			return
+		end
+		local u1303 = u1296 and v1297 + -157 or 127
+		if u1303 == 87 then
+			local function u1304()
+				p108 = v1295
+				u1304 = "Locked"
+				u1294 = true
+				local SetAttribute = p108.SetAttribute
+				local v2073 = p108
+				u1303 = 48
+				p108 = SetAttribute
+				u1296 = v2073
+				p108(u1296, u1304, u1294)
+			end
+			u1303 = 9483 / u1303
+			u1296 = pcall
+			u1303 = 13843 / u1303
+			u1296(u1304)
+			return
+		end
+	end)))
+	local processedBackpacks = setmetatable({}, { __mode = "k" })
+	local function lockBackpackTool(child)
+		if child and child:IsA("Tool") then
+			pcall(function()
+				child:SetAttribute("Locked", true)
+			end)
+		end
+	end
+	v184 = function()
+		local backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
+		if not backpack then
+			return
+		end
+		for _, child in ipairs(backpack:GetChildren()) do
+			lockBackpackTool(child)
+		end
+		if not processedBackpacks[backpack] then
+			processedBackpacks[backpack] = true
+			backpack.ChildAdded:Connect(lockBackpackTool)
+		end
+	end
+	v184()
+	LocalPlayer.CharacterAdded:Connect(function()
+		local wait8 = task.wait
+		n5 = 57
+		n5 = 10716 / n5
+		wait8(1)
+		v184()
+	end)
+	task.wait(1)
+	print("Bypass hotbar inf")
+	local v185 = (function(p109, p110, p111)
+		return function()
+			local v2074 = p109
+			local v2075, v2076, v2077 = pairs(v2074)
+			local v2078, v2079, v2080 = u4(v2075, v2076, v2077)
+			local v2081, v2082 = v2078(v2079, v2080)
+			if (v2081 == nil) then
+				return
+			end
+			repeat
+				local name = p110.get("EmoteTemplate").Parent:FindFirstChild(v2082.name)
+				p111(name)
+				v2081, v2082 = v2078(v2079, v2081)
+			until v2081 == nil
+		end
+	end)(EmotesList, UI, function(p112)
+		if not p112 then
+			return
+		end
+		if p112:FindFirstChild("UnlocksAtText") then
+			p112.UnlocksAtText.Visible = false
+			if p112:FindFirstChild("EmoteName") then
+				p112.EmoteName.Visible = true
+				local v1310 = UI
+				local v1311 = Char
+				local v1312 = EmotesUI
+				local function u1313()
+					local v2085 = v1311.get_hum()
+					local v2086 = not v2085
+					local v2087 = not v2086 and 87 or 201
+					if v2086 then
+						return
+					end
+					local Health = v2085.Health
+					local v2089 = 288 - v2087
+					local v2090 = Health <= 0 and v2089 + -165 or v2089 + -192
+					if v2090 == 36 then
+						return
+					end
+					local v2091 = v1312
+					local v2092 = v2090 + 180
+					if (v2091.current_emote_playing.get() == p112 and v2092 + -161 or v2092 + 19) == 28 then
+						v1312.current_emote_playing.set(nil)
+						task.wait(0.12)
+						v1312.enabled.set(false)
+						return
+					end
+					local current_emote_playing = v1312.current_emote_playing
+					local v2094 = p112
+					current_emote_playing.set(v2094)
+					task.wait(0.12)
+					v1312.enabled.set(false)
+				end
+				local on_click = v1310.on_click
+				local n70 = 152
+				on_click(p112, u1313)
+				local hook = EmotesUI.current_emote_playing.hook
+				hook(function(p113)
+					local v2096 = p112
+					n70 = 36
+					hook = v2096
+					u1313 = "EmoteEquipped"
+					hook = hook:FindFirstChild(u1313)
+					n70 = hook and n70 + 136 or 2484 / n70
+					if n70 == 172 then
+						local EmoteEquipped = p112.EmoteEquipped
+						local v2098 = p112
+						hook = EmoteEquipped
+						u1313 = v2098
+						local v2099 = hook
+						local v2100 = p113 == u1313
+						n70 = 69
+						v2099.Visible = v2100
+						return
+					end
+				end)
+				return
+			end
+			local v1317 = UI
+			local v1318 = Char
+			local v1319 = EmotesUI
+			local function u1320()
+				local v2101 = v1318.get_hum()
+				local v2102 = not v2101
+				local v2103 = not v2102 and 87 or 201
+				if v2102 then
+					return
+				end
+				local Health = v2101.Health
+				local v2105 = 288 - v2103
+				local v2106 = Health <= 0 and v2105 + -165 or v2105 + -192
+				if v2106 == 36 then
+					return
+				end
+				local v2107 = v1319
+				local v2108 = v2106 + 180
+				if (v2107.current_emote_playing.get() == p112 and v2108 + -161 or v2108 + 19) == 28 then
+					v1319.current_emote_playing.set(nil)
+					task.wait(0.12)
+					v1319.enabled.set(false)
+					return
+				end
+				local current_emote_playing = v1319.current_emote_playing
+				local v2110 = p112
+				current_emote_playing.set(v2110)
+				task.wait(0.12)
+				v1319.enabled.set(false)
+			end
+			local on_click = v1317.on_click
+			local n71 = 152
+			on_click(p112, u1320)
+			local hook = EmotesUI.current_emote_playing.hook
+			hook(function(p114)
+				local v2112 = p112
+				n71 = 36
+				hook = v2112
+				u1320 = "EmoteEquipped"
+				hook = hook:FindFirstChild(u1320)
+				n71 = hook and n71 + 136 or 2484 / n71
+				if n71 == 172 then
+					local EmoteEquipped = p112.EmoteEquipped
+					local v2114 = p112
+					hook = EmoteEquipped
+					u1320 = v2114
+					local v2115 = hook
+					local v2116 = p114 == u1320
+					n71 = 69
+					v2115.Visible = v2116
+					return
+				end
+			end)
+			return
+		end
+		if p112:FindFirstChild("EmoteName") then
+		end
+		if p112:FindFirstChild("EmoteName") then
+			p112.EmoteName.Visible = true
+			local v1324 = UI
+			local v1325 = Char
+			local v1326 = EmotesUI
+			local function u1327()
+				local v2117 = v1325.get_hum()
+				local v2118 = not v2117
+				local v2119 = not v2118 and 87 or 201
+				if v2118 then
+					return
+				end
+				local Health = v2117.Health
+				local v2121 = 288 - v2119
+				local v2122 = Health <= 0 and v2121 + -165 or v2121 + -192
+				if v2122 == 36 then
+					return
+				end
+				local v2123 = v1326
+				local v2124 = v2122 + 180
+				if (v2123.current_emote_playing.get() == p112 and v2124 + -161 or v2124 + 19) == 28 then
+					v1326.current_emote_playing.set(nil)
+					task.wait(0.12)
+					v1326.enabled.set(false)
+					return
+				end
+				local current_emote_playing = v1326.current_emote_playing
+				local v2126 = p112
+				current_emote_playing.set(v2126)
+				task.wait(0.12)
+				v1326.enabled.set(false)
+			end
+			local on_click = v1324.on_click
+			local n72 = 152
+			on_click(p112, u1327)
+			local hook = EmotesUI.current_emote_playing.hook
+			hook(function(p115)
+				local v2128 = p112
+				n72 = 36
+				hook = v2128
+				u1327 = "EmoteEquipped"
+				hook = hook:FindFirstChild(u1327)
+				n72 = hook and n72 + 136 or 2484 / n72
+				if n72 == 172 then
+					local EmoteEquipped = p112.EmoteEquipped
+					local v2130 = p112
+					hook = EmoteEquipped
+					u1327 = v2130
+					local v2131 = hook
+					local v2132 = p115 == u1327
+					n72 = 69
+					v2131.Visible = v2132
+					return
+				end
+			end)
+			return
+		end
+		local n73 = 56
+		local v1332 = UI
+		local v1333 = Char
+		local v1334 = EmotesUI
+		local function u1335()
+			local v2133 = v1333.get_hum()
+			local v2134 = not v2133
+			local v2135 = not v2134 and 87 or 201
+			if v2134 then
+				return
+			end
+			local Health = v2133.Health
+			local v2137 = 288 - v2135
+			local v2138 = Health <= 0 and v2137 + -165 or v2137 + -192
+			if v2138 == 36 then
+				return
+			end
+			local v2139 = v1334
+			local v2140 = v2138 + 180
+			if (v2139.current_emote_playing.get() == p112 and v2140 + -161 or v2140 + 19) == 28 then
+				v1334.current_emote_playing.set(nil)
+				task.wait(0.12)
+				v1334.enabled.set(false)
+				return
+			end
+			local current_emote_playing = v1334.current_emote_playing
+			local v2142 = p112
+			current_emote_playing.set(v2142)
+			task.wait(0.12)
+			v1334.enabled.set(false)
+		end
+		v1332.on_click(p112, u1335)
+		local hook = EmotesUI.current_emote_playing.hook
+		hook(function(p116)
+			local v2144 = p112
+			n73 = 36
+			hook = v2144
+			u1335 = "EmoteEquipped"
+			hook = hook:FindFirstChild(u1335)
+			n73 = hook and n73 + 136 or 2484 / n73
+			if n73 == 172 then
+				local EmoteEquipped = p112.EmoteEquipped
+				local v2146 = p112
+				hook = EmoteEquipped
+				u1335 = v2146
+				local v2147 = hook
+				local v2148 = p116 == u1335
+				n73 = 69
+				v2147.Visible = v2148
+				return
+			end
+		end)
+	end)
+	local emoteBypassInitialized = false
+	v185 = function()
+		if emoteBypassInitialized then
+			return
+		end
+		emoteBypassInitialized = true
+		local ok, template = pcall(function()
+			return UI.get("EmoteTemplate")
+		end)
+		local container = ok and template and template.Parent
+		if not container then
+			return
+		end
+		for _, emote in pairs(EmotesList) do
+			local emoteName = typeof(emote) == "table" and emote.name
+			local button = emoteName and container:FindFirstChild(emoteName)
+			if button then
+				local unlockText = button:FindFirstChild("UnlocksAtText")
+				if unlockText then
+					unlockText.Visible = false
+				end
+				local nameLabel = button:FindFirstChild("EmoteName")
+				if nameLabel then
+					nameLabel.Visible = true
+				end
+			end
+		end
+	end
+	v185()
+	LocalPlayer.CharacterAdded:Connect(function()
+		local wait9 = task.wait
+		n5 = 152
+		n5 = 27664 / n5
+		wait9(1)
+		v185()
+	end)
+	task.wait(2)
+	local t54 = {
+		[1] = 3,
+		[3] = nil
+	}
+	t54[2] = t54
+	repeat
+		task.wait()
+	until workspace.CurrentCamera
+	n5 = 50
+	t54[2][t54[1]] = workspace.CurrentCamera
+	local function removeDroppedItemEsp(record)
+		if not record then
+			return
+		end
+		for _, drawingObject in ipairs({ record.circle, record.innerCircle, record.name, record.amount }) do
+			if drawingObject then
+				pcall(function()
+					drawingObject:Remove()
+				end)
+			end
+		end
+		if record.highlight then
+			pcall(function()
+				record.highlight:Destroy()
+			end)
+		end
+	end
+	local function updateDroppedItemEsp()
+		pcall(function()
+			local camera = workspace.CurrentCamera
+			if not camera or not DroppedItems then
+				return
+			end
+			for item, record in pairs(t1) do
+				if not item or not item.Parent then
+					removeDroppedItemEsp(record)
+					t1[item] = nil
+				else
+					record.circle.Visible = false
+					record.innerCircle.Visible = false
+					record.name.Visible = false
+					record.amount.Visible = false
+					if record.highlight then
+						record.highlight.Enabled = false
+					end
+				end
+			end
+			local character = LocalPlayer.Character
+			local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+			if not rootPart then
+				return
+			end
+			local candidates = {}
+			for _, item in ipairs(DroppedItems:GetChildren()) do
+				local pickupZone = item:FindFirstChild("PickUpZone")
+				if pickupZone and pickupZone:IsA("BasePart") and not item:GetAttribute("Locked") then
+					table.insert(candidates, {
+						item = item,
+						zone = pickupZone,
+						distance = (pickupZone.Position - rootPart.Position).Magnitude
+					})
+				end
+			end
+			table.sort(candidates, function(left, right)
+				return left.distance < right.distance
+			end)
+			for index = 1, math.min(#candidates, 20) do
+				local candidate = candidates[index]
+				local item = candidate.item
+				local record = t1[item]
+				if not record then
+					record = {
+						circle = Drawing.new("Circle"),
+						innerCircle = Drawing.new("Circle"),
+						name = Drawing.new("Text"),
+						amount = Drawing.new("Text")
+					}
+					record.circle.Thickness = 2
+					record.circle.Transparency = 0.7
+					record.circle.Filled = false
+					record.innerCircle.Thickness = 2
+					record.innerCircle.Transparency = 1
+					record.innerCircle.Filled = true
+					record.name.Outline = true
+					record.name.Center = true
+					record.name.Size = 16
+					record.name.Font = 4
+					record.amount.Outline = true
+					record.amount.Center = true
+					record.amount.Size = 13
+					local highlight = Instance.new("Highlight")
+					highlight.Name = "ESP_Highlight"
+					highlight.FillTransparency = 0.5
+					highlight.OutlineTransparency = 0.1
+					highlight.Adornee = item
+					highlight.Parent = item
+					record.highlight = highlight
+					t1[item] = record
+				end
+				local screenPosition, onScreen = camera:WorldToViewportPoint(candidate.zone.Position)
+				local visible = onScreen and screenPosition.Z > 0
+				local rarity = item:GetAttribute("RarityName") or item:GetAttribute("Rarity") or "Common"
+				local color = item.Name == "Money" and Color3.fromRGB(0, 255, 0) or t5[rarity] or Color3.fromRGB(255, 255, 255)
+				if visible then
+					local position = Vector2.new(screenPosition.X, screenPosition.Y)
+					local radius = math.clamp(100 / math.max(screenPosition.Z, 0.01), 3, 6)
+					record.circle.Position = position
+					record.circle.Radius = radius + 5
+					record.circle.Color = color
+					record.innerCircle.Position = position
+					record.innerCircle.Radius = radius
+					record.innerCircle.Color = color
+					record.name.Position = Vector2.new(screenPosition.X, screenPosition.Y - radius - 20)
+					record.name.Text = item.Name
+					record.name.Color = color
+					local amount = item:GetAttribute("Amount")
+					record.amount.Position = Vector2.new(screenPosition.X, screenPosition.Y + radius + 15)
+					record.amount.Text = amount and ("[" .. tostring(amount) .. "]") or ""
+					record.amount.Color = Color3.fromRGB(200, 200, 200)
+				end
+				record.circle.Visible = visible
+				record.innerCircle.Visible = visible
+				record.name.Visible = visible
+				record.amount.Visible = visible and record.amount.Text ~= ""
+				if record.highlight then
+					record.highlight.FillColor = color
+					record.highlight.OutlineColor = color
+					record.highlight.Enabled = visible
+				end
+			end
+		end)
+	end
+	RunService.RenderStepped:Connect(updateDroppedItemEsp)
+	if false then
+	RunService.RenderStepped:Connect(((function(p117, p118, p119, p120, p121, p122)
+		return function()
+			local v2149 = nil
+			local v2150 = nil
+			local t55 = nil
+			local v2152 = nil
+			local n75 = nil
+			local n76 = nil
+			local v2155 = nil
+			local s11 = nil
+			local v2157 = nil
+			local v2158 = nil
+			local s13 = nil
+			local v2160 = nil
+			local v2161 = nil
+			local circle = nil
+			local s12 = nil
+			local Character = nil
+			local Y = nil
+			local n77 = nil
+			local n74 = 203
+			while task.wait() do
+				if n74 == 203 then
+					n74 = 64
+					v2150 = p117
+					continue
+				elseif n74 == 64 then
+					v2150()
+					n74 = not p118 and 39 or n74 + 96
+					continue
+				else
+					if n74 == 39 then
+										break
+									end
+					if n74 ~= 160 then
+										if n74 == 16 then
+											n74 = 150
+											s11 = "HumanoidRootPart"
+											Character = p119.Character
+											v2150 = Character.FindFirstChild
+											continue
+										end
+										if n74 == 165 then
+											n74 = not v2150 and 248 or 400 - n74
+											continue
+										end
+										if n74 == 150 then
+											n74 += 15
+											v2150 = v2150(Character, s11)
+											continue
+										end
+										if n74 == 248 then
+											return
+										end
+										if n74 == 235 then
+											Character = pairs
+											n74 = 57340 / n74
+											s11 = p120
+											continue
+										end
+										if n74 == 244 then
+											local v2168, v2169, v2170 = Character(s11)
+											Character, s11, v2149 = u4(v2168, v2169, v2170)
+											v2160, v2157 = Character(s11, v2149)
+											n74 = v2160 == nil and 12688 / n74 or n74 + -217
+											continue
+										end
+										if n74 == 52 then
+											Character = {}
+											v2160 = p118
+											s11 = ipairs
+											n74 = 215
+											v2149 = v2160.GetChildren
+											continue
+										end
+										if n74 == 27 then
+											circle = v2157.circle
+											v2152 = false
+											circle.Visible = v2152
+											v2157.innerCircle.Visible = v2152
+											v2157.name.Visible = v2152
+											v2157.amount.Visible = v2152
+											n74 = v2157.highlight and 34 - n74 or 247
+											continue
+										end
+										if n74 == 215 then
+											n74 = 43
+											v2149 = u3(v2149(v2160))
+											continue
+										end
+										if n74 == 7 then
+											v2152 = false
+											circle = v2157.highlight
+											n74 += 240
+											circle.Enabled = v2152
+											continue
+										end
+										if n74 == 247 then
+											v2160, v2157 = Character(s11, v2149)
+											n74 = v2160 == nil and 52 or 27
+											continue
+										end
+										if n74 == 43 then
+											local v2171, v2172, v2173 = s11(u2(v2149))
+											s11, v2149, v2160 = u4(v2171, v2172, v2173)
+											v2157, circle = s11(v2149, v2160)
+											n74 = v2157 == nil and 7912 / n74 or 154
+											continue
+										end
+										if n74 == 184 then
+											n74 = 151
+											function v2160(p123, p124)
+												return p123.dist < p124.dist
+											end
+											s11 = table.sort
+											v2149 = Character
+											continue
+										end
+										if n74 == 154 then
+											v2161 = circle
+											v2152 = circle.IsA
+											n74 = 148
+											s12 = "Model"
+											continue
+										end
+										if n74 == 151 then
+											s11(v2149, v2160)
+											s11 = 1
+											n74 = 387 - n74
+											local _math = math
+											v2152 = #Character
+											v2157 = _math.min
+											circle = 20
+											continue
+										end
+										if n74 == 148 then
+											v2152 = v2152(v2161, s12)
+											n74 = v2152 and n74 + 4 or 370 - n74
+											continue
+										end
+										if n74 == 236 then
+											v2157 = v2157(circle, v2152)
+											v2149 = v2157
+											v2160 = 1
+											n74 = v2149 ~= v2149 and 137 or 192
+											continue
+										end
+										if n74 == 152 then
+											n74 = 141
+											s12 = "PickUpZone"
+											v2161 = circle[2][circle[1]]
+											v2152 = circle[2][circle[1]].FindFirstChild
+											continue
+										end
+										if n74 == 222 then
+											n74 = v2152 and 193 or n74 + -61
+											continue
+										end
+										if n74 == 137 then
+											return
+										end
+										if n74 == 192 then
+											n74 = v2160 > 0 and n74 + -106 or 45504 / n74
+											continue
+										end
+										if n74 == 141 then
+											n74 = 363 - n74
+											v2152 = v2152(v2161, s12)
+											continue
+										end
+										if n74 == 193 then
+											n74 += -24
+											v2161 = circle[2][circle[1]].GetAttribute
+											s12 = circle[2][circle[1]]
+											s13 = "Locked"
+											continue
+										end
+										if n74 == 161 then
+											n74 = v2152 and 251 or 84
+											continue
+										end
+										if n74 == 86 then
+											n74 = v2149 < s11 and n74 + 51 or n74 + 151
+											continue
+										end
+										if n74 == 237 then
+											n74 = v2160 ~= v2160 and 443 - n74 or 58
+											continue
+										end
+										if n74 == 169 then
+											n74 = 161
+											v2161 = v2161(s12, s13)
+											v2152 = not v2161
+											continue
+										end
+										if n74 == 251 then
+											n74 = 139
+											v2152 = pcall
+											local v2175 = circle
+											function v2161()
+												return v2175[2][v2175[1]].PickUpZone.Position
+											end
+											continue
+										end
+										if n74 == 84 then
+											v2157, circle = s11(v2149, v2160)
+											n74 = v2157 == nil and 184 or 12936 / n74
+											continue
+										end
+										if n74 == 206 then
+											n74 = s11 < v2149 and 28222 / n74 or 276 - n74
+											continue
+										end
+										if n74 == 58 then
+											n74 = v2160 <= 0 and 264 - n74 or 70
+											continue
+										end
+										if n74 == 139 then
+											v2152, v2161 = v2152(v2161)
+											n74 = v2152 and 35167 / n74 or n74 + -51
+											continue
+										end
+										if n74 == 70 then
+											local v2176 = p120
+											v2157 = Character[s11].item
+											v2152 = not v2176[v2157]
+											n74 = v2152 and 65 or 172
+											continue
+										end
+										if n74 == 253 then
+											n74 += -165
+											s12 = v2161
+											continue
+										end
+										if n74 == 88 then
+											n74 = s12 and 122 or 84
+											continue
+										end
+										if n74 == 65 then
+											v2152 = {}
+											n74 = 6435 / n74
+											v2161 = Drawing.new
+											s12 = "Circle"
+											continue
+										end
+										if n74 == 172 then
+											n74 = not circle.highlight and 73 or n74 + 16
+											continue
+										end
+										if n74 == 122 then
+											s12 = (v2161 - v2150.Position).Magnitude
+											t55 = {}
+											s13 = table.insert
+											v2158 = Character
+											t55.item = circle[2][circle[1]]
+											n74 = 167
+											t55.dist = s12
+											continue
+										end
+										if n74 == 99 then
+											v2152.circle = v2161(s12)
+											n74 = 45
+											v2161 = Drawing.new
+											s12 = "Circle"
+											continue
+										end
+										if n74 == 73 then
+											n74 = v2152 and 75 or 201
+											continue
+										end
+										if n74 == 188 then
+											n74 = 261 - n74
+											s12 = circle.highlight
+											v2152 = not s12.Parent
+											continue
+										end
+										if n74 == 167 then
+											n74 = 84
+											s13(v2158, t55)
+											continue
+										end
+										if n74 == 45 then
+											n74 = 107
+											v2152.innerCircle = v2161(s12)
+											v2161 = Drawing.new
+											s12 = "Text"
+											continue
+										end
+										if n74 == 75 then
+											n74 += 157
+											v2161 = "Highlight"
+											v2152 = Instance.new
+											continue
+										end
+										if n74 == 201 then
+											local PickUpZone = v2157.PickUpZone
+											v2161 = p121[2][p121[1]]
+											n74 = 164
+											s12 = PickUpZone.Position
+											v2152 = v2161.WorldToViewportPoint
+											continue
+										end
+										if n74 == 107 then
+											v2152.name = v2161(s12)
+											n74 += -53
+											v2161 = Drawing.new
+											s12 = "Text"
+											continue
+										end
+										if n74 == 232 then
+											v2152 = v2152(v2161)
+											v2152.Name = "ESP_Highlight"
+											n74 = 201
+											v2152.FillTransparency = 0.5
+											v2161 = 0.1
+											v2152.OutlineTransparency = 0.1
+											v2152.Adornee = v2157
+											v2152.Parent = v2157
+											circle.highlight = v2152
+											continue
+										end
+										if n74 == 164 then
+											v2152, v2161 = v2152(v2161, s12)
+											n74 = v2161 and 223 or 27224 / n74
+											continue
+										end
+										if n74 == 54 then
+											v2152.amount = v2161(s12)
+											circle = v2152
+											local circle2 = circle.circle
+											n74 += 9
+											circle2.Thickness = 2
+											circle.circle.Transparency = 0.7
+											circle.circle.Filled = false
+											circle.innerCircle.Thickness = 2
+											circle.innerCircle.Transparency = 1
+											circle.innerCircle.Filled = true
+											circle.name.Outline = true
+											local _Color3 = Color3
+											v2152 = circle.name
+											v2161 = _Color3.fromRGB
+											s13 = 0
+											v2158 = 0
+											s12 = 0
+											continue
+										end
+										if n74 == 223 then
+											n74 = 54189 / n74
+											v2158 = p122
+											t55 = v2157
+											continue
+										end
+										if n74 == 166 then
+											s13 = false
+											s12 = circle.circle
+											s12.Visible = s13
+											circle.innerCircle.Visible = s13
+											circle.name.Visible = s13
+											circle.amount.Visible = s13
+											n74 = circle.highlight and n74 + 51 or 8
+											continue
+										end
+										if n74 == 63 then
+											v2152.OutlineColor = v2161(s12, s13, v2158)
+											n74 = 159
+											circle.name.Center = true
+											circle.name.Size = 16
+											circle.name.Font = 4
+											circle.amount.Outline = true
+											v2152 = circle.amount
+											s13 = 0
+											v2158 = 0
+											v2161 = Color3.fromRGB
+											s12 = 0
+											continue
+										end
+										if n74 == 243 then
+											s12 = v2158(t55)
+											s13 = math.clamp
+											v2158 = 100 / v2152.Z
+											n74 = 381 - n74
+											t55 = 3
+											n75 = 6
+											continue
+										end
+										if n74 == 217 then
+											n74 = 8
+											s13 = false
+											s12 = circle.highlight
+											s12.Enabled = s13
+											continue
+										end
+										if n74 == 8 then
+											s11 += v2160
+											n74 = v2160 > 0 and 1904 / n74 or 197
+											continue
+										end
+										if n74 == 159 then
+											v2152.OutlineColor = v2161(s12, s13, v2158)
+											n74 = 80
+											circle.amount.Center = true
+											circle.amount.Size = 13
+											local _Color3 = Color3
+											v2152 = circle.amount
+											s13 = 200
+											v2161 = _Color3.fromRGB
+											v2158 = 200
+											s12 = 200
+											continue
+										end
+										if n74 == 138 then
+											s13 = s13(v2158, t55, n75)
+											n74 = circle.highlight and 2 or 250 - n74
+											continue
+										end
+										if n74 == 238 then
+											n74 = v2149 < s11 and n74 + -101 or 197
+											continue
+										end
+										if n74 == 197 then
+											n74 = v2160 <= 0 and 8668 / n74 or 353 - n74
+											continue
+										end
+										if n74 == 80 then
+											n74 += 92
+											v2161 = v2161(s12, s13, v2158)
+											v2152.Color = v2161
+											p120[v2157] = circle
+											continue
+										end
+										if n74 == 2 then
+											n74 = 112
+											circle.highlight.FillColor = s12
+											circle.highlight.OutlineColor = s12
+											t55 = true
+											v2158 = circle.highlight
+											v2158.Enabled = t55
+											continue
+										end
+										if n74 == 112 then
+											local _Vector2 = Vector2
+											n74 = 199
+											v2158 = circle.circle
+											n75 = v2152.X
+											Y = v2152.Y
+											t55 = _Vector2.new
+											continue
+										end
+										if n74 == 44 then
+											n74 = s11 < v2149 and 6028 / n74 or 156
+											continue
+										end
+										if n74 == 156 then
+											n74 = v2160 ~= v2160 and n74 + -19 or 70
+											continue
+										end
+										if n74 == 199 then
+											n74 = 23
+											v2158.Position = t55(n75, Y)
+											circle.circle.Radius = s13 + 5
+											circle.circle.Color = s12
+											circle.circle.Visible = true
+											local _Vector2 = Vector2
+											v2158 = circle.innerCircle
+											Y = v2152.Y
+											n75 = v2152.X
+											t55 = _Vector2.new
+											continue
+										end
+										if n74 == 23 then
+											v2158.Position = t55(n75, Y)
+											local innerCircle = circle.innerCircle
+											n74 = 114 - n74
+											innerCircle.Radius = s13
+											circle.innerCircle.Color = s12
+											circle.innerCircle.Visible = true
+											circle.name.Color = s12
+											local _Vector2 = Vector2
+											v2158 = circle.name
+											local Y2 = v2152.Y
+											t55 = _Vector2.new
+											n75 = v2152.X
+											n76 = 20
+											Y = Y2 - s13 - n76
+											continue
+										end
+										if n74 == 91 then
+											n74 = 226
+											v2158.Position = t55(n75, Y)
+											local Name = v2157.Name
+											circle.name.Text = Name
+											circle.name.Visible = true
+											n75 = "Amount"
+											t55 = v2157
+											v2158 = v2157.GetAttribute
+											continue
+										end
+										if n74 == 226 then
+											v2158 = v2158(t55, n75)
+											n74 = v2158 and n74 + -109 or 350 - n74
+											continue
+										end
+										if n74 == 117 then
+											t55 = circle.amount
+											local _Vector2 = Vector2
+											Y = v2152.X
+											n74 = 140
+											local Y3 = v2152.Y
+											n75 = _Vector2.new
+											n77 = 15
+											n76 = Y3 + s13 + n77
+											continue
+										end
+										if n74 == 124 then
+											n74 += -7
+											v2158 = 1
+											continue
+										end
+										if n74 == 140 then
+											n75 = n75(Y, n76)
+											t55.Position = n75
+											Y = 1
+											t55 = circle.amount
+											n74 = Y < v2158 and 115 or 31
+											continue
+										end
+										if n74 == 115 then
+											Y = "["
+											n77 = tostring
+											n74 = 55
+											v2155 = v2158
+											continue
+										end
+										if n74 == 31 then
+											n74 = n75 and 135 or 221 - n74
+											continue
+										end
+										if n74 == 55 then
+											n77 = n77(v2155)
+											n74 = 86 - n74
+											v2155 = "]"
+											n75 = Y .. n77 .. v2155
+											continue
+										end
+										if n74 == 135 then
+											t55.Text = n75
+											t55 = circle.amount
+											Y = 1
+											n74 += -127
+											n75 = Y < v2158
+											t55.Visible = n75
+											continue
+										end
+										if n74 == 190 then
+											continue
+										end
+										return
+									end
+					n74 = p119.Character and 176 - n74 or 165
+				end
+			end
+		end
+	end)((function(p125)
+		return function()
+			local n78 = nil
+			local v2190 = p125
+			local v2191, v2192, v2193 = pairs(v2190)
+			local v2194, v2195, v2196 = u4(v2191, v2192, v2193)
+			local u2197 = v2194
+			local u2198 = v2195
+			local v2199, v2200 = u2197(u2198, v2196)
+			local v2201 = v2199
+			if v2201 ~= nil then
+				repeat
+					local v2202 = v2200
+					if not v2199 or not v2199.Parent then
+						if v2202.circle then
+							pcall(function()
+								u2198 = v2202
+								u2197 = u2198.circle
+								local v2343 = u2197
+								local Remove = u2197.Remove
+								n78 = 113
+								u2198 = v2343
+								u2197 = Remove
+								u2197(u2198)
+							end)
+						end
+						if v2202.innerCircle then
+							pcall(function()
+								u2198 = v2202
+								u2197 = u2198.innerCircle
+								local v2345 = u2197
+								local Remove = u2197.Remove
+								n78 = 146
+								u2198 = v2345
+								u2197 = Remove
+								u2197(u2198)
+							end)
+						end
+						if v2202.name then
+							pcall(function()
+								u2198 = v2202
+								local name = u2198.name
+								n78 = 207
+								u2197 = name
+								local v2348 = u2197
+								local Remove = u2197.Remove
+								u2198 = v2348
+								u2197 = Remove
+								u2197(u2198)
+							end)
+						end
+						if v2202.amount then
+							pcall(function()
+								local v2350 = v2202
+								n78 = 205
+								u2198 = v2350
+								u2197 = u2198.amount
+								local v2351 = u2197
+								local Remove = u2197.Remove
+								u2198 = v2351
+								u2197 = Remove
+								u2197(u2198)
+							end)
+						end
+						if v2202.highlight then
+							pcall(function()
+								local v2353 = v2202
+								n78 = 243
+								u2198 = v2353
+								u2197 = u2198.highlight
+								local v2354 = u2197
+								local Destroy = u2197.Destroy
+								u2198 = v2354
+								u2197 = Destroy
+								u2197(u2198)
+							end)
+						end
+						p125[v2199] = nil
+					end
+					v2199, v2200 = u2197(u2198, v2201)
+				until v2199 == nil
+			end
+		end
+	end)(t1), DroppedItems, LocalPlayer, t1, t54, function(p126)
+		if p126.Name ~= "Money" then
+		end
+		if p126.Name == "Money" then
+			return Color3.fromRGB(0, 255, 0)
+		end
+		local v1339 = Items
+		local GetChildren = v1339.GetChildren
+		u3(GetChildren(v1339))
+	end)))
+	end
+	local PlayerRemoving3 = Players.PlayerRemoving
+	PlayerRemoving3:Connect(function(p127)
+		if p127 == LocalPlayer then
+			local v1350 = t1
+			local v1351, v1352, v1353 = pairs(v1350)
+			local v1354, v1355, v1356 = u4(v1351, v1352, v1353)
+			local u1357 = v1354
+			local v1358, v1359 = u1357(v1355, v1356)
+			if v1358 == nil then
+				t1 = {}
+				return
+			end
+			local n79 = 78
+			repeat
+				local v1361 = v1359
+				local _pcall = pcall
+				_pcall(function()
+					u1357 = v1361
+					p127 = u1357.circle
+					local v2203 = p127
+					local Remove = p127.Remove
+					u1357 = v2203
+					n79 = 43
+					p127 = Remove
+					p127(u1357)
+				end)
+				_pcall(function()
+					local v2205 = v1361
+					n79 = 228
+					u1357 = v2205
+					p127 = u1357.innerCircle
+					local v2206 = p127
+					local Remove = p127.Remove
+					u1357 = v2206
+					p127 = Remove
+					p127(u1357)
+				end)
+				n79 = 69
+				_pcall(function()
+					u1357 = v1361
+					local name = u1357.name
+					n79 = 254
+					p127 = name
+					local v2209 = p127
+					local Remove = p127.Remove
+					u1357 = v2209
+					p127 = Remove
+					p127(u1357)
+				end)
+				n79 = 103
+				_pcall(function()
+					local amount = v1361.amount
+					n79 = 162
+					p127 = amount
+					p127:Remove()
+				end)
+				n79 = 86
+				n79 = 195 - n79
+				_pcall(function()
+					if v1361.highlight then
+						v1361.highlight:Destroy()
+						return
+					end
+				end)
+				v1358, v1359 = u1357(v1355, v1358)
+			until (v1358 == nil and 143 or 78) ~= 78
+			n79 += 85
+			t1 = {}
+			return
+		end
+	end)
+	return
+end)(...)
